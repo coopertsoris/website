@@ -1,0 +1,129 @@
+@import url("https://use.typekit.net/pbz4fdy.css");
+
+:root {
+    --heading-font: "futura-pt", sans-serif;
+    --body-font: "config-mono-vf", sans-serif;
+    --color-background: #f2f0eb;
+    --color-surface: #f9f8f5;
+    --color-text: black;
+    --color-muted: #272727;
+    --color-accent: rgb(21, 64, 255);
+    --color-border: #d6d6d6;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--body-font);
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--heading-font);
+}
+
+p {
+    font-family: var(--body-font);
+}
+
+a {
+    transition: color 0.3s ease;
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+.font-header {
+    font-family: var(--heading-font);
+}
+
+.font-body {
+    font-family: var(--body-font);
+}
+
+.weight-thin {
+    font-weight: 100;
+}
+
+.weight-light {
+    font-weight: 300;
+}
+
+.weight-regular {
+    font-weight: 400;
+}
+
+.weight-medium {
+    font-weight: 500;
+}
+
+.weight-semibold {
+    font-weight: 600;
+}
+
+.weight-bold {
+    font-weight: 700;
+}
+
+.weight-black {
+    font-weight: 900;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+/* Nav Bar Styles */
+
+.nav-bar-container {
+    position: fixed;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    box-sizing: border-box;
+}
+
+.nav-bar-container > .left {
+    flex: 1;
+}
+
+.nav-bar-container > .right {
+    flex: 1;
+    text-align: right;
+}
+
+.nav-bar-container p {
+    margin: 0;
+}
+
+.right-links a {
+    margin-left: 20px;
+}

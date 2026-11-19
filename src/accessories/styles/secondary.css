@@ -1,0 +1,23 @@
+.secondary-container {
+    inset: 0;
+    padding: 20vh 25vw;
+    box-sizing: border-box;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.header-title h1 {
+    margin: 0;
+}
+
+.header-nav {
+    display: flex;
+}
+
+.header-nav a {
+    margin-left: 20px;
+}

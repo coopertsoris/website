@@ -1,0 +1,43 @@
+---
+interface Link {
+    label: string;
+    href: string;
+}
+
+interface Props {
+    name: string;
+    title: string;
+    company: string;
+    links?: Link[];
+}
+
+const { name, title, company, links = [] } = Astro.props;
+---
+
+<div class="business-card">
+    <div class="business-card-header">
+        <h1 class="font-header weight-medium">{name}</h1>
+        <h2 class="font-body weight-regular">{title}</h2>
+        <h2 class="font-body weight-regular">{company}</h2>
+    </div>
+    <div class="business-card-body">
+        {links.map(({ label, href }) => (
+            <p><a class="font-body weight-light" href={href}>{label}</a></p>
+        ))}
+    </div>
+</div>
+
+<script>
+    import VanillaTilt from 'vanilla-tilt';
+
+    const element = document.querySelector<HTMLElement>('.business-card');
+
+    if (element) {
+        VanillaTilt.init(element, {
+            speed: 10,
+            max: 8,
+            reverse: true,
+            reset: false,
+        });
+    }
+</script>

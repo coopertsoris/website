@@ -1,0 +1,70 @@
+backend:
+  name: github
+  repo: coopertsoris/coopertsoris.com
+  branch: main
+
+publish_mode: editorial_workflow
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: homepage
+    label: Homepage
+    files:
+      - name: homepage
+        label: Business card
+        file: src/content/homepage/homepage.md
+        fields:
+          - name: name
+            label: Name
+            widget: string
+          - name: title
+            label: Title
+            widget: string
+          - name: company
+            label: Company
+            widget: string
+          - name: links
+            label: Links
+            widget: list
+            fields:
+              - name: label
+                label: Label
+                widget: string
+              - name: href
+                label: URL
+                widget: string
+  - name: blog
+    label: Blog
+    folder: src/content/blog
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: author
+        label: Author
+        widget: string
+      - name: datePublished
+        label: Date published
+        widget: datetime
+        date_format: 'MMMM D, YYYY'
+        time_format: false
+      - name: dateModified
+        label: Date modified
+        widget: datetime
+        date_format: 'MMMM D, YYYY'
+        time_format: false
+        required: false
+      - name: publicOrPrivate
+        label: Visibility
+        widget: select
+        options:
+          - public
+          - private
+        default: public
+      - name: body
+        label: Body
+        widget: markdown

@@ -1,0 +1,15 @@
+---
+import '../../accessories/styles/secondary.css';
+---
+
+<div class="secondary-container">
+    <div class="header">
+        <div class="header-title">
+            <slot name="title" />
+        </div>
+        <div class="header-nav">
+            <slot name="nav" />
+        </div>
+    </div>
+    <slot />
+</div>

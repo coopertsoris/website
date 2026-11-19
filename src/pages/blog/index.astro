@@ -1,0 +1,48 @@
+---
+
+import '../../accessories/styles/global.css';
+import '../../accessories/styles/home.css';
+import '../../accessories/styles/post.css';
+
+import SecondaryPage from '../../accessories/modules/SecondaryPage.astro';
+
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => data.publicOrPrivate === 'public'))
+	.sort((a, b) => b.data.datePublished.valueOf() - a.data.datePublished.valueOf());
+
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro</title>
+	</head>
+	<body>
+        <SecondaryPage>
+            <h1 slot="title" class="font-heading weight-medium uppercase">Blog</h1>
+            <div slot="nav">
+                <a href="/" class="font-body weight-light">Back to Home</a>
+                <a href="/about" class="font-body weight-light">About</a>
+            </div>
+			<div class="posts">
+            	{posts.map((post) => (
+            		<article class="post">
+            			<span>{post.data.datePublished.toLocaleDateString('en-US', {
+            				year: 'numeric',
+            				month: 'long',
+            				day: 'numeric',
+            			})}</span>
+            			<h2 class="font-body weight-medium ">{post.data.title}</h2>
+            			<!-- <p class="font-body weight-light">By {post.data.author}</p> -->
+            			<a href={`/blog/${post.id}`} class="font-body weight-light">Read more</a>
+            		</article>
+            	))}
+			</div>
+        </SecondaryPage>
+	</body>
+</html>

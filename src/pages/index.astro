@@ -1,4 +1,13 @@
 ---
+import { frontmatter } from '../content/homepage/homepage.md';
+
+import '../accessories/styles/global.css';
+import '../accessories/styles/home.css';
+
+import BusinessCard from '../accessories/modules/BusinessCard.astro';
+import NavBar from '../accessories/modules/NavBar.astro';
+
+const { name, title, company, links } = frontmatter;
 ---
 
 <html lang="en">
@@ -11,6 +20,19 @@
 		<title>Astro</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<NavBar>
+			<div slot="right" class="right-links">
+				<a href="/about" class="font-body weight-light">About</a>
+				<a href="/blog" class="font-body weight-light">Blog</a>
+			</div>
+		</NavBar>
+		<div class="flex-center">
+			<BusinessCard
+				name={name}
+				title={title}
+				company={company}
+				links={links}
+			/>
+		</div>
 	</body>
 </html>

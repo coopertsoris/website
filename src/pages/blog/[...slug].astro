@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+
+import '../../accessories/styles/global.css';
+import '../../accessories/styles/post.css';
+
+import SecondaryPage from '../../accessories/modules/SecondaryPage.astro';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog', ({ data }) => data.publicOrPrivate === 'public');
+
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>{post.data.title}</title>
+	</head>
+	<body>
+		<SecondaryPage>
+			<h1 slot="title" class="font-heading weight-medium uppercase">{post.data.title}</h1>
+			<div slot="nav">
+				<a href="/blog" class="font-body weight-light">Back to blog</a>
+			</div>
+			<article class="post-content">
+				<p class="font-body weight-light">By <a href="/about" class="font-body weight-light">{post.data.author}</a></p>
+				<p class="font-body weight-light">
+					Published {post.data.datePublished.toLocaleDateString('en-US', {
+						year: 'numeric',
+						month: 'long',
+						day: 'numeric',
+					})}
+					{post.data.dateModified && ` · Updated ${post.data.dateModified.toLocaleDateString('en-US', {
+						year: 'numeric',
+						month: 'long',
+						day: 'numeric',
+					})}`}
+				</p>
+				<div class="font-body weight-light">
+					<Content />
+				</div>
+			</article>
+		</SecondaryPage>
+	</body>
+</html>
