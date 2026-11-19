@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: coopertsoris/coopertsoris.com
+  repo: coopertsoris/website
   branch: main
 
 publish_mode: editorial_workflow
@@ -35,6 +35,10 @@ collections:
               - name: href
                 label: URL
                 widget: string
+              - name: openInNewTab
+                label: Open in new tab
+                widget: boolean
+                default: false
   - name: blog
     label: Blog
     folder: src/content/blog

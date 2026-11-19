@@ -11,6 +11,7 @@ const homepage = defineCollection({
             z.object({
                 label: z.string(),
                 href: z.string().url(),
+                openInNewTab: z.boolean().default(false),
             }),
         ),
     }),

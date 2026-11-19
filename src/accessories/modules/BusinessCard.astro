@@ -2,6 +2,7 @@
 interface Link {
     label: string;
     href: string;
+    openInNewTab?: boolean;
 }
 
 interface Props {
@@ -21,8 +22,17 @@ const { name, title, company, links = [] } = Astro.props;
         <h2 class="font-body weight-regular">{company}</h2>
     </div>
     <div class="business-card-body">
-        {links.map(({ label, href }) => (
-            <p><a class="font-body weight-light" href={href}>{label}</a></p>
+        {links.map(({ label, href, openInNewTab = false }) => (
+            <p>
+                <a
+                    class="font-body weight-light"
+                    href={href}
+                    target={openInNewTab ? '_blank' : undefined}
+                    rel={openInNewTab ? 'noopener noreferrer' : undefined}
+                >
+                    {label}
+                </a>
+            </p>
         ))}
     </div>
 </div>

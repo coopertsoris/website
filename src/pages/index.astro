@@ -6,6 +6,7 @@ import '../accessories/styles/home.css';
 
 import BusinessCard from '../accessories/modules/BusinessCard.astro';
 import NavBar from '../accessories/modules/NavBar.astro';
+import SiteVersion from '../accessories/modules/SiteVersion.astro';
 
 const { name, title, company, links } = frontmatter;
 ---
@@ -34,5 +35,6 @@ const { name, title, company, links } = frontmatter;
 				links={links}
 			/>
 		</div>
+		<SiteVersion />
 	</body>
 </html>
