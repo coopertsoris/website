@@ -22,7 +22,8 @@ const runGit = (args) => {
 
 const commitCount = runGit(['rev-list', '--count', 'HEAD']);
 const articleUpdateCount = runGit(['rev-list', '--count', 'HEAD', '--', 'src/content/blog']);
-const siteVersion = `v0.${commitCount}.${articleUpdateCount}`;
+const commitHash = runGit(['rev-parse', '--short', 'HEAD']);
+const siteVersion = `v0.${commitCount}.${articleUpdateCount}-${commitHash}`;
 
 /** @param {string} directory @param {string} base @returns {string[]} */
 const getPrivateBlogSlugs = (directory, base = directory) => {

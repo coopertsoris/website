@@ -31,3 +31,4 @@ plausible.env
 !.env.example
 
 analyticsHandler.js
+power-bi/
