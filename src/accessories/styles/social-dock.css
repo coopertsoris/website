@@ -1,0 +1,59 @@
+.social-dock-container {
+    --dock-item-max-lift: 5;
+    --dock-item-max-scale: 1.12;
+    --dock-item-influence: 48;
+    --dock-item-spring-stiffness: 0.75;
+    --dock-item-spring-damping: 0.22;
+    --dock-icon-lift: 0px;
+    --dock-icon-scale: 1;
+    --dock-icon-max-lift: 5px;
+    --dock-icon-max-scale: 1.12;
+    --dock-icon-influence: 48px;
+    --dock-icon-spring-stiffness: 0.75;
+    --dock-icon-spring-damping: 0.22;
+
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    height: 100%;
+    width: fit-content;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+}
+
+.social-dock-icons {
+    display: flex;
+    gap: .5rem;
+}
+
+.social-dock-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.social-dock-icon a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.social-dock-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: bottom center;
+    will-change: transform;
+    transform: translateY(var(--dock-item-lift, var(--dock-icon-lift))) scale(var(--dock-item-scale, var(--dock-icon-scale)));
+}
+
+.social-dock-icon:focus-within img {
+    --dock-icon-lift: -0.25rem;
+    --dock-icon-scale: 1.05;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .social-dock-icon img {
+        transition: none;
+    }
+}

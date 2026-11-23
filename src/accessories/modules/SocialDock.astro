@@ -1,0 +1,44 @@
+---
+import '../styles/social-dock.css';
+
+// Import icons
+import emailIcon from '../images/icons/em.svg?url';
+import githubIcon from '../images/icons/gh.svg?url';
+import linkedinIcon from '../images/icons/li.svg?url';
+---
+
+<div class="social-dock-container">
+    <div class="social-dock-icons">
+        <div class="social-dock-icon">
+            <a href="" target="_blank" rel="noopener noreferrer">
+                <img src={emailIcon} alt="Email" />
+            </a>
+        </div>
+        <div class="social-dock-icon">
+            <a href="" target="_blank" rel="noopener noreferrer">
+                <img src={githubIcon} alt="GitHub" />
+            </a>
+        </div>
+        <div class="social-dock-icon">
+            <a href="" target="_blank" rel="noopener noreferrer">
+                <img src={linkedinIcon} alt="LinkedIn" />
+            </a>
+        </div>
+    </div>
+
+    <script>
+        import { initProximityDock } from './proximity-dock';
+
+        initProximityDock(
+            document.querySelector<HTMLElement>('.social-dock-container'),
+            { 
+                itemSelector: '.social-dock-icon',
+                maxLift: 4,
+                maxScale: 1.12,
+                influence: 48,
+                stiffness: 0.18,
+                damping: 0.72,
+            },
+        );
+    </script>
+</div>

@@ -1,6 +1,7 @@
 ---
 import '../../accessories/styles/secondary.css';
 import Footer from './Footer.astro';
+import SecondaryNavBar from './SecondaryNavBar.astro';
 ---
 
 <div class="secondary-container">
@@ -8,9 +9,9 @@ import Footer from './Footer.astro';
         <div class="header-title">
             <slot name="title" />
         </div>
-        <div class="header-nav">
+        <SecondaryNavBar>
             <slot name="nav" />
-        </div>
+        </SecondaryNavBar>
     </div>
     <slot />
     <Footer />

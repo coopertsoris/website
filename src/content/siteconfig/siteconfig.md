@@ -2,7 +2,7 @@
 footerEnabled: true
 versionEnabled: true
 businessCard3d:
-  enabled: false
+  enabled: true
   reverse: true
   max: 8
   startX: 0

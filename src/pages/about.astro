@@ -7,6 +7,7 @@ import '../accessories/styles/post.css';
 
 import SecondaryPage from '../accessories/modules/SecondaryPage.astro';
 import Head from '../accessories/modules/Head.astro';
+import SocialDock from '../accessories/modules/SocialDock.astro';
 
 const about = await getEntry('about', 'about');
 
@@ -33,18 +34,7 @@ const { Content } = await render(about);
 						<h2 class="font-heading weight-medium uppercase">{name}</h2>
 						<p class="about-role font-body weight-medium">{title}</p>
 						<p class="about-company font-body weight-light">{company}</p>
-					</div>
-					<div class="about-links" aria-label="External profiles">
-						{links.map((link) => (
-							<a
-								href={link.href}
-								class="font-body weight-light"
-								target={link.openInNewTab ? '_blank' : undefined}
-								rel={link.openInNewTab ? 'noopener noreferrer' : undefined}
-							>
-								{link.label}
-							</a>
-						))}
+						<br><SocialDock/>
 					</div>
 				</div>
 				<div class="about-bio font-body weight-light">

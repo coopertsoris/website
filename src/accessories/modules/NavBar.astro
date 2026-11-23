@@ -6,7 +6,23 @@ import '../styles/global.css';
     <div class="left">
         <slot name="left" />
     </div>
-    <div class="right">
+    <div class="right" data-proximity-dock>
         <slot name="right" />
     </div>
 </div>
+
+<script>
+    import { initProximityDock } from './proximity-dock';
+
+    initProximityDock(
+        document.querySelector<HTMLElement>('.nav-bar-container > .right .right-links'),
+        {
+            itemSelector: 'a',
+            maxLift: 4,
+            maxScale: 1,
+            influence: 85,
+            stiffness: 0.22,
+            damping: 0.5,
+        },
+    );
+</script>

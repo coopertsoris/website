@@ -1,0 +1,19 @@
+<div class="header-nav">
+    <slot />
+</div>
+
+<script>
+    import { initProximityDock } from './proximity-dock';
+
+    initProximityDock(
+        document.querySelector<HTMLElement>('.header-nav'),
+        {
+            itemSelector: 'a',
+            maxLift: 2,
+            maxScale: 1,
+            influence: 85,
+            stiffness: 0.22,
+            damping: 0.5,
+        },
+    );
+</script>

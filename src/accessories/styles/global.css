@@ -146,6 +146,12 @@ a:hover {
 
 .right-links a {
     margin-left: 20px;
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    transform-origin: bottom center;
+    transform: translateY(var(--dock-item-lift, 0px)) scale(var(--dock-item-scale, 1));
+    will-change: transform;
 }
 
 @media (max-width: 700px) {
