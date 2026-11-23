@@ -1,21 +1,18 @@
-import { init, track } from '@plausible-analytics/tracker'
-
 const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'tsoris.com'
-const endpoint = import.meta.env.PUBLIC_ENDPOINT || 'https://track.tsor.is'
 const siteVersion = import.meta.env.SITE_VERSION
 
 let timeEntered = null
 let socialDockTimeEntered = null
 let analyticsSetupComplete = false
 
-init({
-  domain: siteUrl,
-  endpoint: endpoint,
-  outboundLinks: true,
-  customProperties: {
-    siteVersion,
-  },
-})
+function track(eventName, options = {}) {
+  window.plausible(eventName, {
+    props: {
+      siteVersion,
+      ...options.props,
+    },
+  })
+}
 
 export function setupBusinessCardTracking() {
   const businessCard = document.querySelector('.business-card')

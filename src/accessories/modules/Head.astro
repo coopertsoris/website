@@ -10,4 +10,10 @@ const { name } = frontmatter;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{title} - {name}</title>
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://analytics.tsoris.com/js/pa--gPhGPy8XoJ-OsbsR0knx.js"></script>
+    <script is:inline>
+        window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+        plausible.init();
+    </script>
 </head>
