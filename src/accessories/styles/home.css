@@ -2,13 +2,30 @@
     aspect-ratio: 3.5 / 2;
     width: 400px;
     border: 1px solid var(--color-border);
-    background-color: var(--color-surface);
+    background-color: rgba(255, 255, 255, 0.72);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
+        url('../images/paper-texture.jpg');
     background-size: cover;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+}
+
+@media (max-width: 700px) {
+    .business-card {
+        width: min(400px, calc(100vw - 2.5rem));
+    }
+
+    .business-card-header {
+        padding: 14px;
+    }
+
+    .business-card-body {
+        padding: 14px;
+    }
 }
 .business-card > .business-card-header {
     flex: 0 0 50%;

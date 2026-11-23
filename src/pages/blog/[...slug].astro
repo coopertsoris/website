@@ -5,6 +5,7 @@ import '../../accessories/styles/global.css';
 import '../../accessories/styles/post.css';
 
 import SecondaryPage from '../../accessories/modules/SecondaryPage.astro';
+import Head from '../../accessories/modules/Head.astro';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog', ({ data }) => data.publicOrPrivate === 'public');
@@ -20,11 +21,7 @@ const { Content } = await render(post);
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>{post.data.title}</title>
-	</head>
+	<Head title={post.data.title} />
 	<body>
 		<SecondaryPage>
 			<h1 slot="title" class="font-heading weight-medium uppercase">{post.data.title}</h1>
@@ -50,5 +47,10 @@ const { Content } = await render(post);
 				</div>
 			</article>
 		</SecondaryPage>
+		<script>
+			import { setupAnalytics } from '../../accessories/analyticsHandler.js';
+
+			setupAnalytics();
+		</script>
 	</body>
 </html>

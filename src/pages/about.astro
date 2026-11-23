@@ -1,0 +1,61 @@
+---
+import { getEntry, render } from 'astro:content';
+
+import '../accessories/styles/global.css';
+import '../accessories/styles/home.css';
+import '../accessories/styles/post.css';
+
+import SecondaryPage from '../accessories/modules/SecondaryPage.astro';
+import Head from '../accessories/modules/Head.astro';
+
+const about = await getEntry('about', 'about');
+
+if (!about) {
+	throw new Error('About page content was not found.');
+}
+
+const { name, title, company, links } = about.data;
+const { Content } = await render(about);
+---
+
+<html lang="en">
+	<Head title="About" />
+	<body>
+		<SecondaryPage>
+			<h1 slot="title" class="font-heading weight-medium uppercase">About</h1>
+			<div slot="nav">
+				<a href="/blog" class="font-body weight-light">Blog</a>
+				<a href="/" class="font-body weight-light">Back to home</a>
+			</div>
+			<div class="post-content">
+				<div class="about-profile">
+					<div>
+						<h2 class="font-heading weight-medium uppercase">{name}</h2>
+						<p class="about-role font-body weight-medium">{title}</p>
+						<p class="about-company font-body weight-light">{company}</p>
+					</div>
+					<div class="about-links" aria-label="External profiles">
+						{links.map((link) => (
+							<a
+								href={link.href}
+								class="font-body weight-light"
+								target={link.openInNewTab ? '_blank' : undefined}
+								rel={link.openInNewTab ? 'noopener noreferrer' : undefined}
+							>
+								{link.label}
+							</a>
+						))}
+					</div>
+				</div>
+				<div class="about-bio font-body weight-light">
+					<Content />
+				</div>
+			</div>
+		</SecondaryPage>
+		<script>
+			import { setupAnalytics } from '../accessories/analyticsHandler.js';
+
+			setupAnalytics();
+		</script>
+	</body>
+</html>

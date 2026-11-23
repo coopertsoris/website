@@ -13,7 +13,23 @@ const homepage = defineCollection({
                 href: z.string().url(),
                 openInNewTab: z.boolean().default(false),
             }),
-        ),
+        ).optional().default([]),
+    }),
+});
+
+const about = defineCollection({
+    loader: glob({ pattern: 'about.md', base: './src/content/about' }),
+    schema: z.object({
+        name: z.string(),
+        title: z.string(),
+        company: z.string(),
+        links: z.array(
+            z.object({
+                label: z.string(),
+                href: z.string(),
+                openInNewTab: z.boolean().default(false),
+            }),
+        ).default([]),
     }),
 });
 
@@ -28,4 +44,19 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { homepage, blog };
+const siteconfig = defineCollection({
+    loader: glob({ pattern: 'siteconfig.md', base: './src/content/siteconfig' }),
+    schema: z.object({
+        footerEnabled: z.boolean().default(true),
+        versionEnabled: z.boolean().default(true),
+        links: z.array(
+            z.object({
+                label: z.string(),
+                href: z.string().url(),
+                openInNewTab: z.boolean().default(false),
+            }),
+        ),
+    }),
+});
+
+export const collections = { homepage, about, blog, siteconfig };

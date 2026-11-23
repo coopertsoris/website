@@ -1,0 +1,63 @@
+---
+import { frontmatter } from '../../content/siteconfig/siteconfig.md';
+
+type FooterLink = {
+	label: string;
+	href: string;
+	openInNewTab: boolean;
+};
+
+const version = import.meta.env.SITE_VERSION;
+const {
+	links = [],
+	footerEnabled = true,
+	versionEnabled = true,
+} = frontmatter as {
+	links?: FooterLink[];
+	footerEnabled?: boolean;
+	versionEnabled?: boolean;
+};
+
+if (versionEnabled && !version) {
+	throw new Error('The site version was not provided by the Astro build configuration.');
+}
+---
+
+{footerEnabled && (
+	<small class="site-version" aria-label={versionEnabled ? `Website version ${version}` : 'Website footer'}>
+		{links.map((link, index) => (
+			<>
+				{index > 0 && ' | '}
+				<a
+					href={link.href}
+					target={link.openInNewTab ? '_blank' : undefined}
+					rel={link.openInNewTab ? 'noopener noreferrer' : undefined}
+				>
+					{link.label}
+				</a>
+			</>
+		))}
+		{links.length > 0 && versionEnabled && ' | '}
+		{versionEnabled && version}
+	</small>
+)}
+
+<style>
+	.site-version {
+		position: fixed;
+		right: 1.25rem;
+		bottom: 1rem;
+		color: var(--color-muted);
+		font-family: var(--body-font);
+		font-size: 0.7rem;
+		letter-spacing: 0.05em;
+		opacity: 0.7;
+	}
+
+	@media (max-width: 700px) {
+		.site-version {
+			right: 0.75rem;
+			bottom: 0.75rem;
+		}
+	}
+</style>

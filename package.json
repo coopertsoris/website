@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.8",
+    "@plausible-analytics/tracker": "^0.4.7",
     "astro": "^7.4.10",
     "vanilla-tilt": "^1.8.1"
   },

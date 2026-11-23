@@ -6,25 +6,19 @@ import '../accessories/styles/home.css';
 
 import BusinessCard from '../accessories/modules/BusinessCard.astro';
 import NavBar from '../accessories/modules/NavBar.astro';
-import SiteVersion from '../accessories/modules/SiteVersion.astro';
+import Footer from '../accessories/modules/Footer.astro';
+import Head from '../accessories/modules/Head.astro';
 
 const { name, title, company, links } = frontmatter;
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
+	<Head title="Home" />
 	<body>
 		<NavBar>
 			<div slot="right" class="right-links">
-				<a href="/about" class="font-body weight-light">About</a>
 				<a href="/blog" class="font-body weight-light">Blog</a>
+				<a href="/about" class="font-body weight-light">About</a>
 			</div>
 		</NavBar>
 		<div class="flex-center">
@@ -35,6 +29,11 @@ const { name, title, company, links } = frontmatter;
 				links={links}
 			/>
 		</div>
-		<SiteVersion />
+		<Footer />
+		<script>
+			import { setupAnalytics } from '../accessories/analyticsHandler.js';
+
+			setupAnalytics();
+		</script>
 	</body>
 </html>

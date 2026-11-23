@@ -42,7 +42,7 @@ const { name, title, company, links = [] } = Astro.props;
 
     const element = document.querySelector<HTMLElement>('.business-card');
 
-    if (element) {
+    if (element && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         VanillaTilt.init(element, {
             speed: 10,
             max: 8,

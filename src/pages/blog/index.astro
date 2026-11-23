@@ -5,6 +5,7 @@ import '../../accessories/styles/home.css';
 import '../../accessories/styles/post.css';
 
 import SecondaryPage from '../../accessories/modules/SecondaryPage.astro';
+import Head from '../../accessories/modules/Head.astro';
 
 import { getCollection } from 'astro:content';
 
@@ -14,20 +15,13 @@ const posts = (await getCollection('blog', ({ data }) => data.publicOrPrivate ==
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
+	<Head title="Blog" />
 	<body>
         <SecondaryPage>
             <h1 slot="title" class="font-heading weight-medium uppercase">Blog</h1>
             <div slot="nav">
-                <a href="/" class="font-body weight-light">Back to Home</a>
-                <a href="/about" class="font-body weight-light">About</a>
+				<a href="/about" class="font-body weight-light">About</a>
+                <a href="/" class="font-body weight-light">Back to home</a>
             </div>
 			<div class="posts">
             	{posts.map((post) => (
@@ -37,12 +31,20 @@ const posts = (await getCollection('blog', ({ data }) => data.publicOrPrivate ==
             				month: 'long',
             				day: 'numeric',
             			})}</span>
-            			<h2 class="font-body weight-medium ">{post.data.title}</h2>
+            			<h2 class="font-heading weight-medium uppercase">{post.data.title}</h2>
             			<!-- <p class="font-body weight-light">By {post.data.author}</p> -->
             			<a href={`/blog/${post.id}`} class="font-body weight-light">Read more</a>
             		</article>
             	))}
+				{posts.length === 0 && (
+					<p class="font-body weight-light">There's nothing here yet.</p>
+				)}
 			</div>
         </SecondaryPage>
+		<script>
+			import { setupAnalytics } from '../../accessories/analyticsHandler.js';
+
+			setupAnalytics();
+		</script>
 	</body>
 </html>

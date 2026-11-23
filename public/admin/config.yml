@@ -9,6 +9,39 @@ media_folder: public/images
 public_folder: /images
 
 collections:
+  - name: about
+    label: About
+    files:
+      - name: about
+        label: About page
+        file: src/content/about/about.md
+        fields:
+          - name: name
+            label: Name
+            widget: string
+          - name: title
+            label: Title
+            widget: string
+          - name: company
+            label: Company
+            widget: string
+          - name: links
+            label: Links
+            widget: list
+            fields:
+              - name: label
+                label: Label
+                widget: string
+              - name: href
+                label: URL
+                widget: string
+              - name: openInNewTab
+                label: Open in new tab
+                widget: boolean
+                default: false
+          - name: body
+            label: About content
+            widget: markdown
   - name: homepage
     label: Homepage
     files:
@@ -72,3 +105,36 @@ collections:
       - name: body
         label: Body
         widget: markdown
+  - name: siteconfig
+    label: Site configuration
+    files:
+      - name: siteconfig
+        label: Site configuration
+        file: src/content/siteconfig/siteconfig.md
+        fields:
+          - name: footerEnabled
+            label: Enable footer
+            widget: boolean
+            default: true
+          - name: versionEnabled
+            label: Show site version
+            widget: boolean
+            default: true
+          - name: links
+            label: Footer links
+            widget: list
+            required: false
+            default: []
+            collapsed: false
+            summary: '{{fields.label}} - {{fields.href}}'
+            fields:
+              - name: label
+                label: Link name
+                widget: string
+              - name: href
+                label: URL
+                widget: string
+              - name: openInNewTab
+                label: Open in new tab
+                widget: boolean
+                default: false
