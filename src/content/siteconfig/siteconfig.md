@@ -1,6 +1,6 @@
 ---
 footerEnabled: true
-versionEnabled: true
+versionEnabled: false
 businessCard3d:
   enabled: true
   reverse: true
@@ -26,4 +26,5 @@ businessCard3d:
   gyroscopeMinAngleY: -45
   gyroscopeMaxAngleY: 45
   gyroscopeSamples: 10
+links: []
 ---
