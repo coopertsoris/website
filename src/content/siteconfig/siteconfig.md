@@ -1,5 +1,5 @@
 ---
-footerEnabled: true
+footerEnabled: false
 versionEnabled: false
 businessCard3d:
   enabled: true
