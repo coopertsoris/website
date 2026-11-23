@@ -120,6 +120,126 @@ collections:
             label: Show site version
             widget: boolean
             default: true
+          - name: businessCard3d
+            label: Business card 3D settings
+            widget: object
+            collapsed: false
+            fields:
+              - name: enabled
+                label: Enable 3D tilt
+                widget: boolean
+                default: true
+              - name: reverse
+                label: Reverse tilt direction
+                widget: boolean
+                default: true
+              - name: max
+                label: Maximum tilt (degrees)
+                widget: number
+                value_type: float
+                default: 8
+              - name: startX
+                label: Starting X tilt (degrees)
+                widget: number
+                value_type: float
+                default: 0
+              - name: startY
+                label: Starting Y tilt (degrees)
+                widget: number
+                value_type: float
+                default: 0
+              - name: perspective
+                label: Perspective
+                widget: number
+                value_type: float
+                default: 1000
+              - name: scale
+                label: Scale
+                widget: number
+                value_type: float
+                default: 1
+              - name: speed
+                label: Transition speed
+                widget: number
+                value_type: float
+                default: 10
+              - name: transition
+                label: Enable transitions
+                widget: boolean
+                default: true
+              - name: axis
+                label: Enabled axis
+                widget: select
+                options:
+                  - label: Both
+                    value: ''
+                  - label: X
+                    value: x
+                  - label: Y
+                    value: y
+                default: ''
+              - name: reset
+                label: Reset on exit
+                widget: boolean
+                default: false
+              - name: resetToStart
+                label: Reset to starting position
+                widget: boolean
+                default: true
+              - name: easing
+                label: Easing
+                widget: string
+                default: cubic-bezier(.03,.98,.52,.99)
+              - name: glare
+                label: Enable glare
+                widget: boolean
+                default: false
+              - name: maxGlare
+                label: Maximum glare opacity
+                widget: number
+                value_type: float
+                default: 1
+              - name: glarePrerender
+                label: Glare elements pre-rendered
+                widget: boolean
+                default: false
+              - name: fullPageListening
+                label: Listen across full page
+                widget: boolean
+                default: false
+              - name: mouseEventElement
+                label: Mouse event element selector
+                widget: string
+                required: false
+              - name: gyroscope
+                label: Enable gyroscope
+                widget: boolean
+                default: true
+              - name: gyroscopeMinAngleX
+                label: Minimum gyroscope X angle
+                widget: number
+                value_type: float
+                default: -45
+              - name: gyroscopeMaxAngleX
+                label: Maximum gyroscope X angle
+                widget: number
+                value_type: float
+                default: 45
+              - name: gyroscopeMinAngleY
+                label: Minimum gyroscope Y angle
+                widget: number
+                value_type: float
+                default: -45
+              - name: gyroscopeMaxAngleY
+                label: Maximum gyroscope Y angle
+                widget: number
+                value_type: float
+                default: 45
+              - name: gyroscopeSamples
+                label: Gyroscope samples
+                widget: number
+                value_type: int
+                default: 10
           - name: links
             label: Footer links
             widget: list

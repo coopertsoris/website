@@ -5,6 +5,33 @@ interface Link {
     openInNewTab?: boolean;
 }
 
+interface BusinessCard3dSettings {
+    enabled: boolean;
+    reverse: boolean;
+    max: number;
+    startX: number;
+    startY: number;
+    perspective: number;
+    scale: number;
+    speed: number;
+    transition: boolean;
+    axis: '' | 'x' | 'y';
+    reset: boolean;
+    resetToStart: boolean;
+    easing: string;
+    glare: boolean;
+    maxGlare: number;
+    glarePrerender: boolean;
+    fullPageListening: boolean;
+    mouseEventElement: string;
+    gyroscope: boolean;
+    gyroscopeMinAngleX: number;
+    gyroscopeMaxAngleX: number;
+    gyroscopeMinAngleY: number;
+    gyroscopeMaxAngleY: number;
+    gyroscopeSamples: number;
+}
+
 interface Props {
     name: string;
     title: string;
@@ -12,10 +39,42 @@ interface Props {
     links?: Link[];
 }
 
+import { frontmatter } from '../../content/siteconfig/siteconfig.md';
+
 const { name, title, company, links = [] } = Astro.props;
+const { businessCard3d: configuredSettings } = frontmatter as {
+    businessCard3d?: Partial<BusinessCard3dSettings>;
+};
+const businessCard3d: BusinessCard3dSettings = {
+    enabled: true,
+    reverse: true,
+    max: 8,
+    startX: 0,
+    startY: 0,
+    perspective: 1000,
+    scale: 1,
+    speed: 10,
+    transition: true,
+    axis: '',
+    reset: false,
+    resetToStart: true,
+    easing: 'cubic-bezier(.03,.98,.52,.99)',
+    glare: false,
+    maxGlare: 1,
+    glarePrerender: false,
+    fullPageListening: false,
+    mouseEventElement: '',
+    gyroscope: true,
+    gyroscopeMinAngleX: -45,
+    gyroscopeMaxAngleX: 45,
+    gyroscopeMinAngleY: -45,
+    gyroscopeMaxAngleY: 45,
+    gyroscopeSamples: 10,
+    ...configuredSettings,
+};
 ---
 
-<div class="business-card">
+<div class="business-card" data-tilt-settings={JSON.stringify(businessCard3d)}>
     <div class="business-card-header">
         <h1 class="font-header weight-medium">{name}</h1>
         <h2 class="font-body weight-regular">{title}</h2>
@@ -41,13 +100,35 @@ const { name, title, company, links = [] } = Astro.props;
     import VanillaTilt from 'vanilla-tilt';
 
     const element = document.querySelector<HTMLElement>('.business-card');
+    const tiltSettings = element?.dataset.tiltSettings
+        ? JSON.parse(element.dataset.tiltSettings)
+        : null;
 
-    if (element && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (element && tiltSettings?.enabled && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         VanillaTilt.init(element, {
-            speed: 10,
-            max: 8,
-            reverse: true,
-            reset: false,
+            reverse: tiltSettings.reverse,
+            max: tiltSettings.max,
+            startX: tiltSettings.startX,
+            startY: tiltSettings.startY,
+            perspective: tiltSettings.perspective,
+            scale: tiltSettings.scale,
+            speed: tiltSettings.speed,
+            transition: tiltSettings.transition,
+            axis: tiltSettings.axis || null,
+            reset: tiltSettings.reset,
+            'reset-to-start': tiltSettings.resetToStart,
+            easing: tiltSettings.easing,
+            glare: tiltSettings.glare,
+            'max-glare': tiltSettings.maxGlare,
+            'glare-prerender': tiltSettings.glarePrerender,
+            'full-page-listening': tiltSettings.fullPageListening,
+            'mouse-event-element': tiltSettings.mouseEventElement || null,
+            gyroscope: tiltSettings.gyroscope,
+            gyroscopeMinAngleX: tiltSettings.gyroscopeMinAngleX,
+            gyroscopeMaxAngleX: tiltSettings.gyroscopeMaxAngleX,
+            gyroscopeMinAngleY: tiltSettings.gyroscopeMinAngleY,
+            gyroscopeMaxAngleY: tiltSettings.gyroscopeMaxAngleY,
+            gyroscopeSamples: tiltSettings.gyroscopeSamples,
         });
     }
 </script>
