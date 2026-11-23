@@ -39,7 +39,10 @@ const blog = defineCollection({
         title: z.string(),
         author: z.string(),
         datePublished: z.coerce.date(),
-        dateModified: z.coerce.date().optional(),
+        dateModified: z.preprocess(
+            (value) => value === '' || value == null ? undefined : value,
+            z.coerce.date().optional(),
+        ),
         publicOrPrivate: z.enum(['public', 'private']).default('public'),
     }),
 });
