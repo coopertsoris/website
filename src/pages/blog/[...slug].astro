@@ -8,7 +8,7 @@ import SecondaryPage from '../../accessories/modules/SecondaryPage.astro';
 import Head from '../../accessories/modules/Head.astro';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog', ({ data }) => data.publicOrPrivate === 'public');
+	const posts = await getCollection('blog');
 
 	return posts.map((post) => ({
 		params: { slug: post.id },
@@ -23,8 +23,9 @@ const { Content } = await render(post);
 <html lang="en">
 	<Head title={post.data.title} />
 	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
 		<SecondaryPage>
-			<h1 slot="title" class="font-heading weight-medium uppercase">{post.data.title}</h1>
+			<h2 slot="title" class="font-body weight-medium uppercase">{post.data.title}</h2>
 			<div slot="nav">
 				<a href="/blog" class="font-body weight-light">Back to blog</a>
 			</div>

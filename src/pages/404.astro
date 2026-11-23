@@ -1,0 +1,30 @@
+---
+import '../accessories/styles/global.css';
+
+import SecondaryPage from '../accessories/modules/SecondaryPage.astro';
+import Head from '../accessories/modules/Head.astro';
+---
+
+<html lang="en">
+	<Head title="404" />
+	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
+		<SecondaryPage>
+			<h2 slot="title" class="font-body weight-medium uppercase">404</h2>
+			<div slot="nav">
+                <a href="/" class="font-body weight-light">Home</a>
+                <a href="/about" class="font-body weight-light">About</a>
+				<a href="/blog" class="font-body weight-light">Blog</a>
+			</div>
+            <br/>
+            <h2 class="font-heading weight-medium uppercase">Uh oh..</h2>
+            <p class="font-body weight-light">The page you are looking for has been deleted, or does not exist.</p>
+            <br/><a class="font-body weight-light" href="/">Back to home</a>
+		</SecondaryPage>
+		<script>
+			import { setupAnalytics } from '../accessories/analyticsHandler.js';
+
+			setupAnalytics();
+		</script>
+	</body>
+</html>

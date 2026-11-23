@@ -17,16 +17,23 @@ if (!about) {
 
 const { name, title, company, links } = about.data;
 const { Content } = await render(about);
+const email = links.find((link) => link.href.startsWith('mailto:'))?.href;
+const github = links.find((link) => link.href.includes('github.com'))?.href;
+const linkedin = links.find((link) => link.href.includes('linkedin.com'))?.href;
+const emailOpenInNewTab = links.find((link) => link.href.startsWith('mailto:'))?.openInNewTab;
+const githubOpenInNewTab = links.find((link) => link.href.includes('github.com'))?.openInNewTab;
+const linkedinOpenInNewTab = links.find((link) => link.href.includes('linkedin.com'))?.openInNewTab;
 ---
 
 <html lang="en">
 	<Head title="About" />
 	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
 		<SecondaryPage>
-			<h1 slot="title" class="font-heading weight-medium uppercase">About</h1>
+			<h2 slot="title" class="font-body weight-medium uppercase">About</h2>
 			<div slot="nav">
-				<a href="/blog" class="font-body weight-light">Blog</a>
 				<a href="/" class="font-body weight-light">Back to home</a>
+				<a href="/blog" class="font-body weight-light">Blog</a>
 			</div>
 			<div class="post-content">
 				<div class="about-profile">
@@ -34,7 +41,15 @@ const { Content } = await render(about);
 						<h2 class="font-heading weight-medium uppercase">{name}</h2>
 						<p class="about-role font-body weight-medium">{title}</p>
 						<p class="about-company font-body weight-light">{company}</p>
-						<br><SocialDock/>
+						<br>
+						<SocialDock
+							email={email}
+							github={github}
+							linkedin={linkedin}
+							emailOpenInNewTab={emailOpenInNewTab}
+							githubOpenInNewTab={githubOpenInNewTab}
+							linkedinOpenInNewTab={linkedinOpenInNewTab}
+						/>
 					</div>
 				</div>
 				<div class="about-bio font-body weight-light">

@@ -24,7 +24,7 @@ if (versionEnabled && !version) {
 ---
 
 {footerEnabled && (
-	<small class="site-version" aria-label={versionEnabled ? `Website version ${version}` : 'Website footer'}>
+	<footer class="site-version" aria-label={versionEnabled ? `Website version ${version}` : 'Website footer'}>
 		{links.map((link, index) => (
 			<>
 				{index > 0 && ' | '}
@@ -39,7 +39,7 @@ if (versionEnabled && !version) {
 		))}
 		{links.length > 0 && versionEnabled && ' | '}
 		{versionEnabled && version}
-	</small>
+	</footer>
 )}
 
 <style>
@@ -58,6 +58,10 @@ if (versionEnabled && !version) {
 		.site-version {
 			right: 0.75rem;
 			bottom: 0.75rem;
+			background-color: var(--color-background);
+			padding: 5px;
+			border-radius: 5px;
+			opacity: 1;
 		}
 	}
 </style>

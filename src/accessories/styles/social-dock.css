@@ -57,3 +57,18 @@
         transition: none;
     }
 }
+
+@media (max-width: 700px) {
+    .social-dock-container {
+        padding: 12px;
+    }
+
+    .social-dock-icons {
+        gap: 0.65rem;
+    }
+
+    .social-dock-icon {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+}

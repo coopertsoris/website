@@ -2,14 +2,14 @@
 import '../styles/global.css';
 ---
 
-<div class="nav-bar-container">
+<nav class="nav-bar-container" aria-label="Primary navigation">
     <div class="left">
         <slot name="left" />
     </div>
     <div class="right" data-proximity-dock>
         <slot name="right" />
     </div>
-</div>
+</nav>
 
 <script>
     import { initProximityDock } from './proximity-dock';

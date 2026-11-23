@@ -5,8 +5,8 @@
     --body-font: "config-mono-vf", sans-serif;
     --color-background: #f2eeee;
     --color-surface: #f9f8f5;
-    --color-text: black;
-    --color-muted: #272727;
+    --color-text: #363636;
+    --color-muted: #363636;
     --color-accent: rgb(21, 64, 255);
     --color-border: #d6d6d6;
 }
@@ -73,6 +73,21 @@ a {
 
 a:hover {
     color: var(--color-accent);
+}
+
+.skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
 }
 
 .font-header {
@@ -156,14 +171,24 @@ a:hover {
 
 @media (max-width: 700px) {
     .nav-bar-container {
+        top: 5rem;
         height: 52px;
         padding: 12px 1.25rem;
+    }
+
+    .nav-bar-container > .right {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .nav-bar-container > .left:empty {
+        display: none;
     }
 
     .right-links {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: center;
         gap: 1rem;
     }
 

@@ -15,20 +15,21 @@ const { name, title, company, links } = frontmatter;
 <html lang="en">
 	<Head title="Home" />
 	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
 		<NavBar>
 			<div slot="right" class="right-links">
 				<a href="/blog" class="font-body weight-light">Blog</a>
 				<a href="/about" class="font-body weight-light">About</a>
 			</div>
 		</NavBar>
-		<div class="flex-center">
+		<main id="main-content" class="flex-center">
 			<BusinessCard
 				name={name}
 				title={title}
 				company={company}
 				links={links}
 			/>
-		</div>
+		</main>
 		<Footer />
 		<script>
 			import { setupAnalytics } from '../accessories/analyticsHandler.js';

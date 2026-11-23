@@ -2,7 +2,7 @@
 title: Lorem Ipsum
 author: Cooper Tsoris
 datePublished: 2026-11-01
-publicOrPrivate: public
+publicOrPrivate: private
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae

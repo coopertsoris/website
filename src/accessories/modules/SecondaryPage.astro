@@ -13,6 +13,8 @@ import SecondaryNavBar from './SecondaryNavBar.astro';
             <slot name="nav" />
         </SecondaryNavBar>
     </div>
-    <slot />
+    <main id="main-content">
+        <slot />
+    </main>
     <Footer />
 </div>

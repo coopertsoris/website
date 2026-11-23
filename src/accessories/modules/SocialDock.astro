@@ -5,26 +5,59 @@ import '../styles/social-dock.css';
 import emailIcon from '../images/icons/em.svg?url';
 import githubIcon from '../images/icons/gh.svg?url';
 import linkedinIcon from '../images/icons/li.svg?url';
+
+interface Props {
+    email?: string;
+    github?: string;
+    linkedin?: string;
+    emailOpenInNewTab?: boolean;
+    githubOpenInNewTab?: boolean;
+    linkedinOpenInNewTab?: boolean;
+}
+
+const {
+    email = 'mailto:c@tsoris.com',
+    github = 'https://github.com/coopertsoris',
+    linkedin = 'https://www.linkedin.com/in/coopertsoris',
+    emailOpenInNewTab = false,
+    githubOpenInNewTab = true,
+    linkedinOpenInNewTab = true,
+} = Astro.props;
 ---
 
 <div class="social-dock-container">
-    <div class="social-dock-icons">
+    <nav class="social-dock-icons" aria-label="Social links">
         <div class="social-dock-icon">
-            <a href="" target="_blank" rel="noopener noreferrer">
-                <img src={emailIcon} alt="Email" />
+            <a
+                href={email}
+                aria-label="Email"
+                target={emailOpenInNewTab ? '_blank' : undefined}
+                rel={emailOpenInNewTab ? 'noopener noreferrer' : undefined}
+            >
+                <img src={emailIcon} alt="" />
             </a>
         </div>
         <div class="social-dock-icon">
-            <a href="" target="_blank" rel="noopener noreferrer">
-                <img src={githubIcon} alt="GitHub" />
+            <a
+                href={github}
+                target={githubOpenInNewTab ? '_blank' : undefined}
+                rel={githubOpenInNewTab ? 'noopener noreferrer' : undefined}
+                aria-label="GitHub"
+            >
+                <img src={githubIcon} alt="" />
             </a>
         </div>
         <div class="social-dock-icon">
-            <a href="" target="_blank" rel="noopener noreferrer">
-                <img src={linkedinIcon} alt="LinkedIn" />
+            <a
+                href={linkedin}
+                target={linkedinOpenInNewTab ? '_blank' : undefined}
+                rel={linkedinOpenInNewTab ? 'noopener noreferrer' : undefined}
+                aria-label="LinkedIn"
+            >
+                <img src={linkedinIcon} alt="" />
             </a>
         </div>
-    </div>
+    </nav>
 
     <script>
         import { initProximityDock } from './proximity-dock';
@@ -33,11 +66,11 @@ import linkedinIcon from '../images/icons/li.svg?url';
             document.querySelector<HTMLElement>('.social-dock-container'),
             { 
                 itemSelector: '.social-dock-icon',
-                maxLift: 4,
-                maxScale: 1.12,
+                maxLift: 3,
+                maxScale: 1.1,
                 influence: 48,
                 stiffness: 0.18,
-                damping: 0.72,
+                damping: 0.52,
             },
         );
     </script>

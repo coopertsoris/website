@@ -17,11 +17,12 @@ const posts = (await getCollection('blog', ({ data }) => data.publicOrPrivate ==
 <html lang="en">
 	<Head title="Blog" />
 	<body>
+        <a class="skip-link" href="#main-content">Skip to main content</a>
         <SecondaryPage>
-            <h1 slot="title" class="font-heading weight-medium uppercase">Blog</h1>
+            <h2 slot="title" class="font-body weight-medium uppercase">Blog</h2>
             <div slot="nav">
-				<a href="/about" class="font-body weight-light">About</a>
                 <a href="/" class="font-body weight-light">Back to home</a>
+				<a href="/about" class="font-body weight-light">About</a>
             </div>
 			<div class="posts">
             	{posts.map((post) => (
@@ -31,8 +32,7 @@ const posts = (await getCollection('blog', ({ data }) => data.publicOrPrivate ==
             				month: 'long',
             				day: 'numeric',
             			})}</span>
-            			<h2 class="font-heading weight-medium uppercase">{post.data.title}</h2>
-            			<!-- <p class="font-body weight-light">By {post.data.author}</p> -->
+            			<h2 class="font-body weight-medium uppercase"><span class="index">{post.data.title}</span></h2>
             			<a href={`/blog/${post.id}`} class="font-body weight-light">Read more</a>
             		</article>
             	))}

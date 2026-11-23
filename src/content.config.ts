@@ -106,7 +106,7 @@ const siteconfig = defineCollection({
                 href: z.string().url(),
                 openInNewTab: z.boolean().default(false),
             }),
-        ),
+        ).optional().default([]),
     }),
 });
 
