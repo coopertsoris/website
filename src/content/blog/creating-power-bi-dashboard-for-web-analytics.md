@@ -6,13 +6,13 @@ dateModified: ''
 publicOrPrivate: private
 ---
 
+![Screenshot of Power BI Desktop](/images/power-bi-screenshot.png)
+
 This article explains how I built a Power BI dashboard that displays analytics data collected via an API call to a self-hosted Plausible Analytics instance on a VPS (Virtual Private Server).
 
-Problems:
-- Create a dashboard that displays analytics and custom events that are tracked through Plausible.
-- Plausible can not display custom events in a way that is intuitive and fits my needs.
+Problems I wish to solve:
 
+- Plausible cannot display custom events in a meaningful way because of the type of data being collected. For example, how long a user's mouse stays inside an element. 
+<figure><img src="/images/plausible-dashboard.png" alt="Screenshot of Plausible Dashboard" title="Plausible Dashboard"><figcaption>Plausible Dashboard with durationSeconds</figcaption></figure> 
 
-
-
-![Screenshot of Power BI Desktop](/images/power-bi-screenshot.png)![Screenshot of Power Query](/images/power-query.png)
+![Screenshot of Power Query](/images/power-query.png)
