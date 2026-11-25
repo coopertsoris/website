@@ -35,7 +35,13 @@ const readingTimeMinutes = getReadingTimeMinutes(post.body);
 ---
 
 <html lang="en">
-	<Head title={post.data.title} description={post.data.description} />
+	<Head
+		title={post.data.title}
+		description={post.data.description}
+		author={post.data.author}
+		datePublished={post.data.datePublished}
+		dateModified={post.data.dateModified}
+	/>
 	<body>
 		<a class="skip-link" href="#main-content">Skip to main content</a>
 		<SecondaryPage>

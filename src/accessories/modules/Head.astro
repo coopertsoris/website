@@ -1,7 +1,14 @@
 ---
 import { frontmatter } from '../../content/homepage/homepage.md';
-const { title, description } = Astro.props;
+const { title, description, author, date, datePublished, dateModified } = Astro.props;
 const { name } = frontmatter;
+const publishedDate = datePublished ?? date;
+const publishedDateValue = publishedDate instanceof Date
+  ? publishedDate.toISOString().slice(0, 10)
+  : publishedDate;
+const modifiedDateValue = dateModified instanceof Date
+  ? dateModified.toISOString().slice(0, 10)
+  : dateModified;
 ---
 <script is:inline>
   const banner = [
@@ -26,6 +33,9 @@ const { name } = frontmatter;
     <meta name="generator" content={Astro.generator} />
     <title>{title} - {name}</title>
     {description && <meta name="description" content={description} />}
+    {author && <meta name="author" content={author} />}
+    {publishedDateValue && <meta name="date" content={publishedDateValue} />}
+    {modifiedDateValue && <meta name="last-modified" content={modifiedDateValue} />}
     <!-- Plausible Analytics -->
     <script async src="https://analytics.tsoris.com/js/pa--gPhGPy8XoJ-OsbsR0knx.js"></script>
     <script is:inline>
