@@ -16,12 +16,26 @@ export async function getStaticPaths() {
 	}));
 }
 
+const getReadingTimeMinutes = (markdown: string) => {
+	const wordCount = markdown
+		.replace(/<[^>]*>/g, ' ')
+		.replace(/!?\[([^\]]*)\]\([^)]+\)/g, '$1')
+		.replace(/[`*_~#>]/g, ' ')
+		.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+
+	return Math.max(1, Math.ceil(wordCount / 200));
+};
+
 const { post } = Astro.props;
 const { Content } = await render(post);
+if (post.body === undefined) {
+	throw new Error(`Blog post "${post.id}" is missing its Markdown body.`);
+}
+const readingTimeMinutes = getReadingTimeMinutes(post.body);
 ---
 
 <html lang="en">
-	<Head title={post.data.title} />
+	<Head title={post.data.title} description={post.data.description} />
 	<body>
 		<a class="skip-link" href="#main-content">Skip to main content</a>
 		<SecondaryPage>
@@ -30,6 +44,7 @@ const { Content } = await render(post);
 				<a href="/blog" class="font-body weight-light">Back to blog</a>
 			</div>
 			<article class="post-content">
+				{post.data.description && <p class="font-body weight-light">{post.data.description}</p><br/>}
 				<p class="font-body weight-light">By <a href="/about" class="font-body weight-light">{post.data.author}</a></p>
 				<p class="font-body weight-light">
 					Published {post.data.datePublished.toLocaleDateString('en-US', {
@@ -43,6 +58,7 @@ const { Content } = await render(post);
 						day: 'numeric',
 					})}`}
 				</p>
+				<p class="font-body weight-light">Reading time: {readingTimeMinutes} min</p>
 				<div class="font-body weight-light">
 					<Content />
 				</div>

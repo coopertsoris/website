@@ -1,6 +1,6 @@
 ---
 import { frontmatter } from '../../content/homepage/homepage.md';
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 const { name } = frontmatter;
 ---
 <head>
@@ -10,7 +10,8 @@ const { name } = frontmatter;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{title} - {name}</title>
-    <!-- Privacy-friendly analytics by Plausible -->
+    {description && <meta name="description" content={description} />}
+    <!-- Plausible Analytics -->
     <script async src="https://analytics.tsoris.com/js/pa--gPhGPy8XoJ-OsbsR0knx.js"></script>
     <script is:inline>
         window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};

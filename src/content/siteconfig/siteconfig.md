@@ -1,6 +1,6 @@
 ---
-footerEnabled: false
-versionEnabled: false
+footerEnabled: true
+versionEnabled: true
 businessCard3d:
   enabled: true
   reverse: true

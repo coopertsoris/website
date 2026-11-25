@@ -22,7 +22,8 @@ const runGit = (args) => {
 
 const commitCount = runGit(['rev-list', '--count', 'HEAD']);
 const articleUpdateCount = runGit(['rev-list', '--count', 'HEAD', '--', 'src/content/blog']);
-const siteVersion = `v0.${commitCount}.${articleUpdateCount}`;
+const majorRevision = 1;
+const siteVersion = `v${majorRevision}.${commitCount}.${articleUpdateCount}`;
 
 /** @param {string} directory @param {string} base @returns {string[]} */
 const getPrivateBlogSlugs = (directory, base = directory) => {
@@ -54,7 +55,7 @@ const privateBlogSlugs = getPrivateBlogSlugs('src/content/blog');
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://coopertsoris.com',
+  site: 'https://tsoris.com',
   adapter: cloudflare(),
   integrations: [
     sitemap({
