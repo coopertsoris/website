@@ -1,10 +1,10 @@
 ---
 title: Creating Power BI dashboard for Plausible Analytics
-description: ''
+description: Creating a Power BI dashboard for data from Plausible Analytics using API requests sent from Power Queries
 author: Cooper Tsoris
-datePublished: November 23, 2026
+datePublished: November 25, 2026
 dateModified: ''
-publicOrPrivate: private
+publicOrPrivate: public
 ---
 
 ![Screenshot of Power BI Desktop](/images/power-bi-screenshot.png)
@@ -29,9 +29,9 @@ This article explains how I built a Power BI dashboard that displays analytics d
     - For example: `Percent Visitors Experiencing a 404 Error = (Unique Visitors Experiencing a 404 / Total Unique Visitors) * 100`
     - Data is difficult to visualize.
         - This is a problem that matters a lot to me; most of the data is displayed on the Plausible dashboard in a table, which is not the easiest way to visualize it or spot trends.
-            - One thing I am particularly happy with is that I could take the user's entry-point URL (for example, "/" for the home page) and exit-point URL (for example, "/about" for the about page) and visualize it in a Sankey chart. ![](/images/sankey-chart.png)
+            - One thing I am particularly happy with is that I could take the user's entry-point URL (for example, "/" for the home page) and exit-point URL (for example, "/about" for the about page) and visualize it in a Sankey chart. ![Screenshot of Sankey Chart](/images/sankey-chart.png)
 
-Plausible comes with an API, so it was easy to upload this data to Power BI. Using Power Query, I can gather any type of data I want through Power BI, format it into any visual I want, or perform calculations.
+Plausible comes with an API, so it was easy to upload this data to Power BI. Using Power Query, I can gather any type of data I want through Power BI, format it into any visual I want, or perform calculations. Since Power BI is a Microsoft product, I can also easily set up Power Automate flows, for example, a flow that sends me a Microsoft Teams message when the 24-hour 404 rate is greater than a set point, which would signal a possible problem with the website.
 
 ### How it works
 
@@ -57,6 +57,6 @@ This is the whole query because `PlausibleQuery` handles the actual API request 
 
 #### Conclusion
 
-I believe this project was successful because I learned more about Power BI and met the goals I set out to accomplish.
+I believe this project was successful because I learned more about Power BI and met the goals I set.
 
-Note: The screenshots of the dashboard contained in this post do not contain real user data.
+_Note: The screenshots of the dashboard contained in this post do not contain real user data._
