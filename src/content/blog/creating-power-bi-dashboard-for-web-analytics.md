@@ -12,7 +12,10 @@ This article explains how I built a Power BI dashboard that displays analytics d
 
 Problems I wish to solve:
 
-- Plausible cannot display custom events in a meaningful way because of the type of data being collected. For example, how long a user's mouse stays inside an element. 
-<figure><img src="/images/plausible-dashboard.png" alt="Screenshot of Plausible Dashboard" title="Plausible Dashboard"><figcaption>Plausible Dashboard with durationSeconds</figcaption></figure> 
+- Plausible cannot display custom events meaningfully because of the type of data being collected. For example, how long a user's mouse stays inside an element. 
+<figure><img src="/images/plausible-dashboard.png" alt="Screenshot of Plausible Dashboard" title="Plausible Dashboard"><figcaption>Example from Plausible Dashboard</figcaption></figure> 
+- Data is hidden under various menus, dropdowns, etc.
+- Cannot calculate custom metrics.
+    - For example: `Percent Visitors Experience 404 Error = (Unique Visitors Experiencing 404 / Total Unique Visitors) * 100`
 
 ![Screenshot of Power Query](/images/power-query.png)
