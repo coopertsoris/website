@@ -54,3 +54,9 @@ in
 ```
 
 This is the whole query because `PlausibleQuery` handles the actual API request and converts the JSON data provided from the API into a table that can be used in Power BI.
+
+#### Conclusion
+
+I believe this project was successful because I learned more about Power BI and met the goals I set out to accomplish.
+
+Note: The screenshots of the dashboard contained in this post do not contain real user data.
