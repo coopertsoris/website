@@ -3,6 +3,21 @@ import { frontmatter } from '../../content/homepage/homepage.md';
 const { title, description } = Astro.props;
 const { name } = frontmatter;
 ---
+<script is:inline>
+  const banner = [
+    '▞▀▖▞▀▖▞▀▖▛▀▖▛▀▘▛▀▖ ▀▛▘▞▀▖▞▀▖▛▀▖▜▘▞▀▖',
+    '▌  ▌ ▌▌ ▌▙▄▘▙▄ ▙▄▘  ▌ ▚▄ ▌ ▌▙▄▘▐ ▚▄ ',
+    '▌ ▖▌ ▌▌ ▌▌  ▌  ▌▚   ▌ ▖ ▌▌ ▌▌▚ ▐ ▖ ▌',
+    '▝▀ ▝▀ ▝▀ ▘  ▀▀▘▘ ▘  ▘ ▝▀ ▝▀ ▘ ▘▀▘▝▀ ',
+    '',
+    'Created by Cooper Tsoris in Wisconsin',
+  ];
+
+  console.log(
+    `%c${banner.join('\n')}`,
+    'font-family: "SFMono-Regular", Consolas, monospace; color: #000000; line-height: 1.6; white-space: pre;'
+  );
+</script>
 <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
