@@ -16,6 +16,6 @@ Problems I wish to solve:
 <figure><img src="/images/plausible-dashboard.png" alt="Screenshot of Plausible Dashboard" title="Plausible Dashboard"><figcaption>Example from Plausible Dashboard</figcaption></figure> 
 - Data is hidden under various menus, dropdowns, etc.
 - Cannot calculate custom metrics.
-    - For example: `Percent Visitors Experience 404 Error = (Unique Visitors Experiencing 404 / Total Unique Visitors) * 100`
+    - For example: `Percent Visitors ``Experiencing a`` 404 Error = (Unique Visitors Experiencing a 404 / Total Unique Visitors) * 100`
 
 ![Screenshot of Power Query](/images/power-query.png)
