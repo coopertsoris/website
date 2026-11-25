@@ -75,6 +75,7 @@ collections:
     folder: src/content/blog
     create: true
     slug: '{{slug}}'
+    publish_mode: editorial_workflow
     fields:
       - name: title
         label: Title
