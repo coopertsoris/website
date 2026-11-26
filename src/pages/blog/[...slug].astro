@@ -53,11 +53,11 @@ const readingTimeMinutes = getReadingTimeMinutes(post.body);
 				{post.data.description && <p class="font-body weight-light">{post.data.description}</p><br/>}
 				<p class="font-body weight-light">By <a href="/about" class="font-body weight-light">{post.data.author}</a></p>
 				<p class="font-body weight-light">
-					Published {post.data.datePublished.toLocaleDateString('en-US', {
+					Published <time datetime={post.data.datePublished.toISOString()}>{post.data.datePublished.toLocaleDateString('en-US', {
 						year: 'numeric',
 						month: 'long',
 						day: 'numeric',
-					})}
+					})}</time>
 					{post.data.dateModified && ` · Updated ${post.data.dateModified.toLocaleDateString('en-US', {
 						year: 'numeric',
 						month: 'long',
