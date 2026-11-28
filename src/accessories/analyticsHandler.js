@@ -1,4 +1,4 @@
-const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'tsoris.com'
+const siteUrl = import.meta.env.PUBLIC_SITE_URL
 const siteVersion = import.meta.env.SITE_VERSION
 
 let timeEntered = null

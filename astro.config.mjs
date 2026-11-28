@@ -20,10 +20,22 @@ const runGit = (args) => {
   }
 };
 
+if (runGit(['rev-parse', '--is-shallow-repository']) === 'true') {
+  try {
+    execFileSync('git', ['fetch', '--unshallow', '--tags', '--prune', 'origin'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+  } catch (error) {
+    throw new Error(`Unable to load complete Git history for the site version: ${error}`);
+  }
+}
+
 const commitCount = runGit(['rev-list', '--count', 'HEAD']);
 const articleUpdateCount = runGit(['rev-list', '--count', 'HEAD', '--', 'src/content/blog']);
 const majorRevision = 1;
-const siteVersion = `v${majorRevision}.${commitCount}.${articleUpdateCount}`;
+const configuredVersion = process.env.SITE_VERSION?.trim();
+const siteVersion = configuredVersion || `v${majorRevision}.${commitCount}.${articleUpdateCount}`;
 
 /** @param {string} directory @param {string} base @returns {string[]} */
 const getPrivateBlogSlugs = (directory, base = directory) => {
