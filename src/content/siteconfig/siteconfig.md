@@ -26,5 +26,8 @@ businessCard3d:
   gyroscopeMinAngleY: -45
   gyroscopeMaxAngleY: 45
   gyroscopeSamples: 10
-links: []
+links:
+  - label: View on GitHub
+    href: https://github.com/coopertsoris/website
+    openInNewTab: false
 ---
