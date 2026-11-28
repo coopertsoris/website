@@ -1,3 +1,4 @@
+// Set variables
 const siteUrl = import.meta.env.PUBLIC_SITE_URL
 const siteVersion = import.meta.env.SITE_VERSION
 
@@ -5,6 +6,7 @@ let timeEntered = null
 let socialDockTimeEntered = null
 let analyticsSetupComplete = false
 
+// Track events with Plausible Analytics
 function track(eventName, options = {}) {
   window.plausible(eventName, {
     props: {
@@ -14,6 +16,7 @@ function track(eventName, options = {}) {
   })
 }
 
+// Tracking for business card 
 export function setupBusinessCardTracking() {
   const businessCard = document.querySelector('.business-card')
 
@@ -23,6 +26,7 @@ export function setupBusinessCardTracking() {
   }
 }
 
+// Tracking for social dock
 export function setupSocialDockTracking() {
   const socialDock = document.querySelector('.social-dock-container')
 
@@ -32,6 +36,7 @@ export function setupSocialDockTracking() {
   }
 }
 
+// Track page views
 export function setupPageTracking() {
   const pathname = window.location.pathname
   const isBlogPost = pathname.startsWith('/blog/') && pathname !== '/blog/'
@@ -48,6 +53,7 @@ export function setupPageTracking() {
   track(eventName, { props })
 }
 
+// Track interactions with buttons and links
 export function setupInteractionTracking() {
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element
@@ -85,6 +91,7 @@ export function setupInteractionTracking() {
   })
 }
 
+// Track blog reading progress
 export function setupBlogReadingTracking() {
   const pathname = window.location.pathname
   if (!pathname.startsWith('/blog/') || pathname === '/blog/') return
@@ -112,6 +119,7 @@ export function setupBlogReadingTracking() {
   }, { passive: true })
 }
 
+// Initialize analytics tracking
 export function setupAnalytics() {
   if (analyticsSetupComplete) return
 
@@ -123,6 +131,7 @@ export function setupAnalytics() {
   setupSocialDockTracking()
 }
 
+// Track mouse entered the business card and record the time
 export function mouseEnteredBusinessCard() {
   timeEntered = Date.now()
   const eventName = 'Mouse Entered Business Card'
@@ -134,6 +143,7 @@ export function mouseEnteredBusinessCard() {
   track(eventName, { props })
 }
 
+// Track mouse left the business card and calculate duration
 export function mouseLeftBusinessCard() {
   const durationMilliseconds = timeEntered === null ? 0 : Date.now() - timeEntered
   const durationSeconds = (durationMilliseconds / 1000).toFixed(1)
@@ -148,6 +158,7 @@ export function mouseLeftBusinessCard() {
   timeEntered = null
 }
 
+// Track mouse entered social dock and record the time
 export function mouseEnteredSocialDock() {
   socialDockTimeEntered = Date.now()
   track('Mouse Entered Social Dock', {
@@ -159,6 +170,7 @@ export function mouseEnteredSocialDock() {
   })
 }
 
+// Track mouse left social dock and calculate duration
 export function mouseLeftSocialDock() {
   const durationMilliseconds = socialDockTimeEntered === null
     ? 0

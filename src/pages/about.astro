@@ -1,20 +1,24 @@
 ---
+// Import astro modules
 import { getEntry, render } from 'astro:content';
 
+// Import styles
 import '../accessories/styles/global.css';
 import '../accessories/styles/home.css';
 import '../accessories/styles/post.css';
 
+// Import components
 import SecondaryPage from '../accessories/modules/SecondaryPage.astro';
 import Head from '../accessories/modules/Head.astro';
 import SocialDock from '../accessories/modules/SocialDock.astro';
 
+// Get the about page content from the about collection
 const about = await getEntry('about', 'about');
 
 if (!about) {
 	throw new Error('About page content was not found.');
 }
-
+ // Destructure the about page data and render its Markdown content
 const { name, title, company, links } = about.data;
 const { Content } = await render(about);
 const email = links.find((link) => link.href.startsWith('mailto:'))?.href;
@@ -58,8 +62,8 @@ const linkedinOpenInNewTab = links.find((link) => link.href.includes('linkedin.c
 			</div>
 		</SecondaryPage>
 		<script>
+			// Analytics
 			import { setupAnalytics } from '../accessories/analyticsHandler.js';
-
 			setupAnalytics();
 		</script>
 	</body>

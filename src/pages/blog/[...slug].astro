@@ -1,12 +1,16 @@
 ---
+// Import modules
 import { getCollection, render } from 'astro:content';
 
+// Import styles
 import '../../accessories/styles/global.css';
 import '../../accessories/styles/post.css';
 
+// Import components
 import SecondaryPage from '../../accessories/modules/SecondaryPage.astro';
 import Head from '../../accessories/modules/Head.astro';
 
+// Get all blog posts and sort them by date published (newest first)
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
 
@@ -16,6 +20,7 @@ export async function getStaticPaths() {
 	}));
 }
 
+// Calculate reading time in minutes based on word count (avg 200 words per minute)
 const getReadingTimeMinutes = (markdown: string) => {
 	const wordCount = markdown
 		.replace(/<[^>]*>/g, ' ')
@@ -26,11 +31,13 @@ const getReadingTimeMinutes = (markdown: string) => {
 	return Math.max(1, Math.ceil(wordCount / 200));
 };
 
+// Get the blog post from the props and render its Markdown content
 const { post } = Astro.props;
 const { Content } = await render(post);
 if (post.body === undefined) {
 	throw new Error(`Blog post "${post.id}" is missing its Markdown body.`);
 }
+
 const readingTimeMinutes = getReadingTimeMinutes(post.body);
 ---
 

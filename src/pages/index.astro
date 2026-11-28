@@ -1,14 +1,18 @@
 ---
+// Import astro modules
 import { frontmatter } from '../content/homepage/homepage.md';
 
+// Import styles
 import '../accessories/styles/global.css';
 import '../accessories/styles/home.css';
 
+// Import components
 import BusinessCard from '../accessories/modules/BusinessCard.astro';
 import NavBar from '../accessories/modules/NavBar.astro';
 import Footer from '../accessories/modules/Footer.astro';
 import Head from '../accessories/modules/Head.astro';
 
+// Get homepage content from frontmatter
 const { name, title, company, links } = frontmatter;
 ---
 
@@ -32,8 +36,8 @@ const { name, title, company, links } = frontmatter;
 		</main>
 		<Footer />
 		<script>
+			// Analytics
 			import { setupAnalytics } from '../accessories/analyticsHandler.js';
-
 			setupAnalytics();
 		</script>
 	</body>

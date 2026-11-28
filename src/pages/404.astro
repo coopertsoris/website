@@ -1,6 +1,8 @@
 ---
+// Import styles
 import '../accessories/styles/global.css';
 
+// Import components
 import SecondaryPage from '../accessories/modules/SecondaryPage.astro';
 import Head from '../accessories/modules/Head.astro';
 ---
@@ -22,8 +24,8 @@ import Head from '../accessories/modules/Head.astro';
             <br/><a class="font-body weight-light" href="/">Back to home</a>
 		</SecondaryPage>
 		<script>
+			// Analytics
 			import { setupAnalytics } from '../accessories/analyticsHandler.js';
-
 			setupAnalytics();
 		</script>
 	</body>

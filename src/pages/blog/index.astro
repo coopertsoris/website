@@ -1,14 +1,17 @@
 ---
+// Import modules
+import { getCollection } from 'astro:content';
 
+// Import styles
 import '../../accessories/styles/global.css';
 import '../../accessories/styles/home.css';
 import '../../accessories/styles/post.css';
 
+// Import components
 import SecondaryPage from '../../accessories/modules/SecondaryPage.astro';
 import Head from '../../accessories/modules/Head.astro';
 
-import { getCollection } from 'astro:content';
-
+// Get all blog posts and sort them by date published (newest first)
 const posts = (await getCollection('blog', ({ data }) => data.publicOrPrivate === 'public'))
 	.sort((a, b) => b.data.datePublished.valueOf() - a.data.datePublished.valueOf());
 
@@ -42,8 +45,8 @@ const posts = (await getCollection('blog', ({ data }) => data.publicOrPrivate ==
 			</div>
         </SecondaryPage>
 		<script>
+			// Analytics
 			import { setupAnalytics } from '../../accessories/analyticsHandler.js';
-
 			setupAnalytics();
 		</script>
 	</body>
