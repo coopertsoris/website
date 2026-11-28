@@ -5,7 +5,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export PATH
 
 deploy_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-state_dir="${HOME:?HOME must be set}/.local/state/coopertsoris-deploy"
+state_dir="${HOME:?HOME must be set}/.local/state/website"
 last_deployed_file="$state_dir/last-deployed"
 
 mkdir -p "$state_dir"
