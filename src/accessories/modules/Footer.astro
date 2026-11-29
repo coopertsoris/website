@@ -1,5 +1,6 @@
 ---
 import { frontmatter } from '../../content/siteconfig/siteconfig.md';
+import StatusWidget from './StatusWidget.astro';
 
 type FooterLink = {
 	label: string;
@@ -25,6 +26,7 @@ if (versionEnabled && !version) {
 
 {footerEnabled && (
 	<footer class="site-version" aria-label={versionEnabled ? `Website version ${version}` : 'Website footer'}>
+		<StatusWidget/><span> | </span>
 		{links.map((link, index) => (
 			<>
 				{index > 0 && ' | '}
@@ -52,6 +54,7 @@ if (versionEnabled && !version) {
 		font-size: 0.7rem;
 		letter-spacing: 0.05em;
 		opacity: 0.7;
+		white-space: nowrap;
 	}
 
 	@media (max-width: 700px) {

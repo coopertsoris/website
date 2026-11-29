@@ -9,3 +9,4 @@ dist
 !*.example
 plausible.env
 .DS_Store
+scripts

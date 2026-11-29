@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+---
+
+<div class="status-widget" data-status="checking">
+	<span class="status-widget-dot" aria-hidden="true"></span>
+	<p class="status-widget-label" aria-live="polite">Checking system status</p>
+</div>
+
+<script>
+	const statusWidget = document.querySelector<HTMLElement>('.status-widget');
+	const statusLabel = document.querySelector<HTMLElement>('.status-widget-label');
+
+	async function updateStatusWidget() {
+		if (!statusWidget || !statusLabel) return;
+
+		try {
+			const response = await fetch('/api/fetchSystemStatus', { cache: 'no-store' });
+			if (!response.ok) throw new Error(`Status summary request failed (${response.status})`);
+
+			const result: unknown = await response.json();
+			if (
+				typeof result !== 'object' ||
+				result === null ||
+				!('status' in result) ||
+				!('label' in result) ||
+				typeof result.status !== 'string' ||
+				typeof result.label !== 'string'
+			) {
+				throw new Error('Status summary returned an unexpected response');
+			}
+
+			statusWidget.dataset.status = result.status;
+			statusLabel.textContent = result.label;
+		} catch (error) {
+			console.error('Unable to update the system status widget', error);
+			statusWidget.dataset.status = 'unavailable';
+			statusLabel.textContent = 'Status unavailable';
+		}
+	}
+
+	void updateStatusWidget();
+	window.setInterval(updateStatusWidget, 60_000);
+</script>
+
+<style is:global>
+	.status-widget {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: inherit;
+	}
+
+	.status-widget-label {
+		margin: 0;
+	}
+
+	.status-widget-dot {
+		width: 8px;
+		height: 8px;
+		flex: 0 0 8px;
+		border-radius: 50%;
+		background: #e6a700;
+	}
+
+	.status-widget[data-status="operational"] .status-widget-dot {
+		background: #28c840;
+	}
+
+	.status-widget[data-status="issue"] .status-widget-dot {
+		background: #e5484d;
+	}
+
+	.status-widget[data-status="checking"] .status-widget-dot,
+	.status-widget[data-status="unavailable"] .status-widget-dot {
+		background: #e6a700;
+	}
+</style>
