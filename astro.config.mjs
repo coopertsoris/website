@@ -5,7 +5,6 @@ import { join, relative } from 'node:path';
 
 import { defineConfig } from 'astro/config';
 
-import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 
 /** @param {string[]} args */
@@ -68,7 +67,6 @@ const privateBlogSlugs = getPrivateBlogSlugs('src/content/blog');
 // https://astro.build/config
 export default defineConfig({
   site: 'https://tsoris.com',
-  adapter: cloudflare(),
   integrations: [
     sitemap({
       filter: (page) => {
@@ -82,6 +80,15 @@ export default defineConfig({
   vite: {
     define: {
       'import.meta.env.SITE_VERSION': JSON.stringify(siteVersion),
+    },
+    server: {
+      proxy: {
+        '/api/fetchSystemStatus': {
+          target: 'https://status.tsoris.com',
+          changeOrigin: true,
+          rewrite: () => '/api/status-summary',
+        },
+      },
     },
   },
 });

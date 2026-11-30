@@ -24,7 +24,7 @@ plausible.env
 # jetbrains setting folder
 .idea/
 
-# wrangler files
+# Local runtime configuration and generated tool state
 .wrangler
 .dev.vars*
 !.dev.vars.example
