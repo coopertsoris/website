@@ -32,7 +32,7 @@ if (runGit(['rev-parse', '--is-shallow-repository']) === 'true') {
 
 const commitCount = runGit(['rev-list', '--count', 'HEAD']);
 const articleUpdateCount = runGit(['rev-list', '--count', 'HEAD', '--', 'src/content/blog']);
-const majorRevision = 1;
+const majorRevision = 0;
 const configuredVersion = process.env.SITE_VERSION?.trim();
 const siteVersion = configuredVersion || `v${majorRevision}.${commitCount}.${articleUpdateCount}`;
 
