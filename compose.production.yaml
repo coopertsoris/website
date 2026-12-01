@@ -1,5 +1,6 @@
 services:
   website:
+    image: coopertsoris-website:production
     build:
       context: .
       dockerfile: Dockerfile.production
