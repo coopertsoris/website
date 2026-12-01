@@ -1,6 +1,6 @@
 ---
 title: Creating Power BI dashboard for Plausible Analytics via REST API
-description: How I built a Power BI dashboard with Plausible Analytics data gathered via API request and Power Query.
+description: How I built a Power BI dashboard using Plausible Analytics data pulled via API requests and Power Query.
 author: Cooper Tsoris
 datePublished: November 10, 2026
 dateModified: ''
