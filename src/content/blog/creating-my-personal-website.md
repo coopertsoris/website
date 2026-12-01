@@ -2,7 +2,7 @@
 title: Creating my personal website
 description: How I created my personal website with Astro, SveltiaCMS, and Docker running on a Debian VPS
 author: Cooper Tsoris
-datePublished: November 30, 2026
+datePublished: November 29, 2026
 dateModified: ''
 publicOrPrivate: public
 ---
