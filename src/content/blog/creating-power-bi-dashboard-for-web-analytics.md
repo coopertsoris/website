@@ -4,6 +4,11 @@ description: How I built a Power BI dashboard using Plausible Analytics data pul
 author: Cooper Tsoris
 datePublished: November 10, 2026
 dateModified: ''
+tags:
+  - Power BI
+  - Plausible Analytics
+  - Power Query
+  - Data Visualization
 publicOrPrivate: public
 ---
 
@@ -11,7 +16,7 @@ publicOrPrivate: public
 
 This article explains how I built a Power BI dashboard that displays analytics data collected via an API call to a self-hosted Plausible Analytics instance on a VPS (Virtual Private Server).
 
-### SKILLS LEARNED:
+## Skills Learned
 
 - Power BI
     - Power Query M
@@ -19,7 +24,7 @@ This article explains how I built a Power BI dashboard that displays analytics d
         - Using DAX for color (ex., if 404 Error Rate >= .25, setting the gauge color to red)
     - DAX
 
-### PROBLEMS:
+## Challenges
 
 - Plausible cannot display custom events meaningfully because of the type of data being collected. For example, how long a user's mouse stays inside an element. 
 
@@ -38,7 +43,7 @@ This article explains how I built a Power BI dashboard that displays analytics d
 
 Plausible comes with an API, so it was easy to upload this data to Power BI. Using Power Query, I can gather any type of data I want through Power BI, format it into any visual I want, or perform calculations. Since Power BI is a Microsoft product, I can also easily set up Power Automate flows, for example, a flow that sends me a Microsoft Teams message when the 24-hour 404 rate is greater than a set point, which would signal a possible problem with the website.
 
-### HOW IT WORKS:
+## How It Works
 
 ![Structure of API](/images/diagram.jpg)
 
@@ -62,7 +67,7 @@ in
 
 This is the whole query because `PlausibleQuery` handles the actual API request and converts the JSON data provided from the API into a table that can be used in Power BI.
 
-### CONCLUSION:
+## Conclusion
 
 I believe this project was successful because I learned more about Power BI and met the goals I set.
 

@@ -9,6 +9,7 @@ interface Props {
   date?: Date | string;
   datePublished?: Date | string;
   dateModified?: Date | string;
+  tags?: string[];
   type?: 'website' | 'article';
 }
 
@@ -19,6 +20,7 @@ const {
   date,
   datePublished,
   dateModified,
+  tags,
   type = 'website',
 } = Astro.props;
 const pageTitle = `${title} - ${name}`;
@@ -73,6 +75,8 @@ const modifiedDateValue = dateModified instanceof Date
     {author && <meta name="author" content={author} />}
     {publishedDateValue && <meta name="date" content={publishedDateValue} />}
     {modifiedDateValue && <meta name="last-modified" content={modifiedDateValue} />}
+    {tags && tags.length > 0 && <meta name="keywords" content={tags.join(', ')} />}
+    {type === 'article' && tags?.map((tag) => <meta property="article:tag" content={tag} />)}
     <!-- Plausible Analytics -->
     <script async src="https://analytics.tsoris.com/js/pa--gPhGPy8XoJ-OsbsR0knx.js"></script>
     <script is:inline>

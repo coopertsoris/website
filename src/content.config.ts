@@ -46,6 +46,7 @@ const blog = defineCollection({
             (value) => value === '' || value == null ? undefined : value,
             z.coerce.date().optional(),
         ),
+        tags: z.array(z.string()).optional().default([]),
         publicOrPrivate: z.enum(['public', 'private']).default('public'),
     }),
 });

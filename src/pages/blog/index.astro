@@ -41,6 +41,11 @@ if (!siteconfig) {
             				day: 'numeric',
             			})}</span>
             			<h2 class="font-body weight-medium uppercase"><span class="index">{post.data.title}</span></h2>
+						{(post.data.tags?.length ?? 0) > 0 && (
+							<ul class="post-tags" aria-label="Tags">
+								{post.data.tags?.map((tag) => <li>{tag}</li>)}
+							</ul>
+						)}
             			<a href={`/blog/${post.id}`} class="font-body weight-light">Read more</a>
             		</article>
             	))}

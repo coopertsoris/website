@@ -48,32 +48,47 @@ const readingTimeMinutes = getReadingTimeMinutes(post.body);
 		author={post.data.author}
 		datePublished={post.data.datePublished}
 		dateModified={post.data.dateModified}
+		tags={post.data.tags}
 		type="article"
 	/>
 	<body>
 		<a class="skip-link" href="#main-content">Skip to main content</a>
 		<SecondaryPage>
-			<h1 slot="title" class="font-body weight-medium uppercase">{post.data.title}</h1>
+			<h1 slot="title" class="post-title">{post.data.title}</h1>
 			<div slot="nav">
 				<a href="/blog" class="font-body weight-light">Back to blog</a>
 			</div>
 			<article class="post-content">
-				{post.data.description && <p class="font-body weight-light">{post.data.description}</p><br/>}
-				<p class="font-body weight-light">By <a href="/about" class="font-body weight-light">{post.data.author}</a></p>
-				<p class="font-body weight-light">
-					Published <time datetime={post.data.datePublished.toISOString()}>{post.data.datePublished.toLocaleDateString('en-US', {
-						year: 'numeric',
-						month: 'long',
-						day: 'numeric',
-					})}</time>
-					{post.data.dateModified && ` · Updated ${post.data.dateModified.toLocaleDateString('en-US', {
-						year: 'numeric',
-						month: 'long',
-						day: 'numeric',
-					})}`}
-				</p>
-				<p class="font-body weight-light">Reading time: {readingTimeMinutes} min</p>
-				<div class="font-body weight-light">
+				<header class="post-header">
+					{post.data.description && <p class="post-description">{post.data.description}</p>}
+					<div class="post-meta">
+						<p>
+							By
+							<a href="/about" rel="author">{post.data.author}</a>
+							<span aria-hidden="true">|</span>
+							<time datetime={post.data.datePublished.toISOString()}>{post.data.datePublished.toLocaleDateString('en-US', {
+								year: 'numeric',
+								month: 'long',
+								day: 'numeric',
+							})}</time>
+							<span aria-hidden="true">|</span>
+							{readingTimeMinutes} min read
+						</p>
+						{post.data.dateModified && (
+							<p>Updated <time datetime={post.data.dateModified.toISOString()}>{post.data.dateModified.toLocaleDateString('en-US', {
+								year: 'numeric',
+								month: 'long',
+								day: 'numeric',
+							})}</time></p>
+						)}
+					</div>
+					{(post.data.tags?.length ?? 0) > 0 && (
+						<ul class="post-tags" aria-label="Tags">
+							{post.data.tags?.map((tag) => <li>{tag}</li>)}
+						</ul>
+					)}
+				</header>
+				<div class="post-body font-body weight-light">
 					<Content />
 				</div>
 			</article>

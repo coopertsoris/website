@@ -103,6 +103,14 @@ collections:
         date_format: 'MMMM D, YYYY'
         time_format: false
         required: false
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        field:
+          name: tag
+          label: Tag
+          widget: string
       - name: publicOrPrivate
         label: Visibility
         widget: select

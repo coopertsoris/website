@@ -1,7 +1,8 @@
 :root {
     --heading-font: "futura-pt", sans-serif;
     --body-font: "config-mono-vf", sans-serif;
-    --color-background: #f2eeee;
+    /*--color-background: #f2eeee;*/
+    --color-background: #ffffff;
     --color-surface: #f9f8f5;
     --color-text: #363636;
     --color-muted: #363636;

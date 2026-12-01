@@ -1,5 +1,6 @@
 ---
 // Import astro modules
+import { getCollection } from 'astro:content';
 import { frontmatter } from '../content/homepage/homepage.md';
 
 // Import styles
@@ -14,6 +15,7 @@ import Head from '../accessories/modules/Head.astro';
 
 // Get homepage content from frontmatter
 const { name, title, company, description, links } = frontmatter;
+
 ---
 
 <html lang="en">
