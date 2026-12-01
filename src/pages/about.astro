@@ -4,8 +4,7 @@ import { getEntry, render } from 'astro:content';
 
 // Import styles
 import '../accessories/styles/global.css';
-import '../accessories/styles/home.css';
-import '../accessories/styles/post.css';
+import '../accessories/styles/about.css';
 
 // Import components
 import SecondaryPage from '../accessories/modules/SecondaryPage.astro';
@@ -39,22 +38,24 @@ const linkedinOpenInNewTab = links.find((link) => link.href.includes('linkedin.c
 				<a href="/" class="font-body weight-light">Back to home</a>
 				<a href="/blog" class="font-body weight-light">Blog</a>
 			</div>
-			<div class="post-content">
-				<div class="about-profile">
-					<div>
-						<h2 class="font-heading weight-medium uppercase">{name}</h2>
-						<p class="about-role font-body weight-medium">{title}</p>
-						<p class="about-company font-body weight-light">{company}</p>
-						<br>
-						<SocialDock
-							email={email}
-							github={github}
-							linkedin={linkedin}
-							emailOpenInNewTab={emailOpenInNewTab}
-							githubOpenInNewTab={githubOpenInNewTab}
-							linkedinOpenInNewTab={linkedinOpenInNewTab}
-						/>
-					</div>
+			<div class="post-content about-content">
+				
+				<div>
+					<h2 class="about-name font-heading weight-medium uppercase">{name}</h2>	
+					<p class="about-role font-body weight-medium">{title}</p>
+					<p class="about-company font-body weight-light">{company}</p>
+				</div>
+				
+				
+				<div class="about-profile-details">
+					<SocialDock
+						email={email}
+						github={github}
+						linkedin={linkedin}
+						emailOpenInNewTab={emailOpenInNewTab}
+						githubOpenInNewTab={githubOpenInNewTab}
+						linkedinOpenInNewTab={linkedinOpenInNewTab}
+					/>
 				</div>
 				<div class="about-bio font-body weight-light">
 					<Content />

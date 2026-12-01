@@ -6,6 +6,13 @@
     box-sizing: border-box;
 }
 
+.post-content {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
 .header {
     display: flex;
     align-items: baseline;
