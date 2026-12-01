@@ -10,25 +10,25 @@ publicOrPrivate: public
 This article covers how I created this website, what inspired it, and the web technologies that power it.
 ![Screenshot of Website](/images/Personal%20Website.png)
 
-## Coming up with the idea
+## INSPIRATION
 
 I originally set out to design a website that could serve as a "virtual business card." I then came up with the idea of literally having a business card on the homepage, which is what I created. Fun fact: the "business card element," as I call it, is actually the size of a standard business card (1.75:1 aspect ratio). I then came up with the idea of making the card interactive; for example, it moves when you move your mouse, as if it were a tangible card you could move in your hand.
 
-## Tech stack
+## TECH STACK
 
 ![Diagram of web architecture](/images/stack-visualization.png)
 
 The website is built on Astro, a web framework that renders to simple HTML, resulting in fast load times because it removes client-side JavaScript, which can be slow. All website content (descriptions, titles, blog posts, etc.) is managed with SveltiaCMS, which stores it in .md files in the Git repository. The website itself is fully self-hosted in a Docker container on my Debian VPS, similar to my [self-hosted Plausible Analytics instance](/blog/creating-power-bi-dashboard-for-web-analytics/). Internet traffic is proxied through Cloudflare.
 
-## Design process
+## DESIGN PROCESS
 
 Unlike previous projects where I created a mockup in Figma, I designed this project directly with code. I chose an off-white paper-inspired color palette for the website. I chose Futura for the headings as that was the standard font for my "brand identity" (i.e., resumes, cover letters, etc.). The idea being that my Resume, Cover Letter, and Website share a consistent theme. I used a mono-style font as my secondary font because it tied in nicely with the paper aesthetic and gave a typewriter feel, owing to the computer's early predecessor: the typewriter.
 
-## Conclusion
+## CONCLUSION
 
 I started with the idea of a virtual business card and turned it into a website that reflects my style and interests. Building it helped me learn more about Astro, SveltiaCMS, and self-hosting with Docker. 
 
-### Glossary
+## GLOSSARY
 
 | Acronym | Term | Definition |
 | :---: | :---: | :---: |

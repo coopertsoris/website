@@ -156,6 +156,20 @@
 .post-content table {
     display: block;
     overflow-x: auto;
+    border-collapse: collapse;
+    border: 1px solid var(--color-border);
+}
+
+.post-content th,
+.post-content td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border);
+}
+
+.post-content h1 + table,
+.post-content h2 + table,
+.post-content h3 + table {
+    margin-top: 1rem;
 }
 
 @media (max-width: 700px) {
