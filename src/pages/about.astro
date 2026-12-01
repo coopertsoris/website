@@ -19,7 +19,7 @@ if (!about) {
 	throw new Error('About page content was not found.');
 }
  // Destructure the about page data and render its Markdown content
-const { name, title, company, links } = about.data;
+const { name, title, company, description, links } = about.data;
 const { Content } = await render(about);
 const email = links.find((link) => link.href.startsWith('mailto:'))?.href;
 const github = links.find((link) => link.href.includes('github.com'))?.href;
@@ -30,11 +30,11 @@ const linkedinOpenInNewTab = links.find((link) => link.href.includes('linkedin.c
 ---
 
 <html lang="en">
-	<Head title="About" />
+	<Head title="About" description={description} />
 	<body>
 		<a class="skip-link" href="#main-content">Skip to main content</a>
 		<SecondaryPage>
-			<h2 slot="title" class="font-body weight-medium uppercase">About</h2>
+			<h1 slot="title" class="font-body weight-medium uppercase">About</h1>
 			<div slot="nav">
 				<a href="/" class="font-body weight-light">Back to home</a>
 				<a href="/blog" class="font-body weight-light">Blog</a>

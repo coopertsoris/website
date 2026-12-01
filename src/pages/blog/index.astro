@@ -1,6 +1,6 @@
 ---
 // Import modules
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 
 // Import styles
 import '../../accessories/styles/global.css';
@@ -14,15 +14,20 @@ import Head from '../../accessories/modules/Head.astro';
 // Get all blog posts and sort them by date published (newest first)
 const posts = (await getCollection('blog', ({ data }) => data.publicOrPrivate === 'public'))
 	.sort((a, b) => b.data.datePublished.valueOf() - a.data.datePublished.valueOf());
+const siteconfig = await getEntry('siteconfig', 'siteconfig');
+
+if (!siteconfig) {
+	throw new Error('Site configuration was not found.');
+}
 
 ---
 
 <html lang="en">
-	<Head title="Blog" />
+	<Head title="Blog" description={siteconfig.data.blogDescription} />
 	<body>
         <a class="skip-link" href="#main-content">Skip to main content</a>
         <SecondaryPage>
-            <h2 slot="title" class="font-body weight-medium uppercase">Blog</h2>
+            <h1 slot="title" class="font-body weight-medium uppercase">Blog</h1>
             <div slot="nav">
                 <a href="/" class="font-body weight-light">Back to home</a>
 				<a href="/about" class="font-body weight-light">About</a>

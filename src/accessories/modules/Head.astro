@@ -1,7 +1,27 @@
 ---
 import { frontmatter } from '../../content/homepage/homepage.md';
-const { title, description, author, date, datePublished, dateModified } = Astro.props;
 const { name } = frontmatter;
+
+interface Props {
+  title: string;
+  description: string;
+  author?: string;
+  date?: Date | string;
+  datePublished?: Date | string;
+  dateModified?: Date | string;
+  type?: 'website' | 'article';
+}
+
+const {
+  title,
+  description,
+  author,
+  date,
+  datePublished,
+  dateModified,
+  type = 'website',
+} = Astro.props;
+const pageTitle = `${title} - ${name}`;
 const publishedDate = datePublished ?? date;
 const publishedDateValue = publishedDate instanceof Date
   ? publishedDate.toISOString().slice(0, 10)
@@ -42,8 +62,14 @@ const modifiedDateValue = dateModified instanceof Date
     </noscript>
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} - {name}</title>
-    {description && <meta name="description" content={description} />}
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
     {author && <meta name="author" content={author} />}
     {publishedDateValue && <meta name="date" content={publishedDateValue} />}
     {modifiedDateValue && <meta name="last-modified" content={modifiedDateValue} />}

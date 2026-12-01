@@ -48,11 +48,12 @@ const readingTimeMinutes = getReadingTimeMinutes(post.body);
 		author={post.data.author}
 		datePublished={post.data.datePublished}
 		dateModified={post.data.dateModified}
+		type="article"
 	/>
 	<body>
 		<a class="skip-link" href="#main-content">Skip to main content</a>
 		<SecondaryPage>
-			<h2 slot="title" class="font-body weight-medium uppercase">{post.data.title}</h2>
+			<h1 slot="title" class="font-body weight-medium uppercase">{post.data.title}</h1>
 			<div slot="nav">
 				<a href="/blog" class="font-body weight-light">Back to blog</a>
 			</div>

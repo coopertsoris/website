@@ -1,4 +1,5 @@
 ---
+blogDescription: I write about my projects, analytics, and things I learn.
 footerEnabled: true
 versionEnabled: true
 businessCard3d:

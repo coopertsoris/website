@@ -2,6 +2,7 @@
 name: Cooper Tsoris
 title: Accounting & Finance Student
 company: UW-Milwaukee
+description: I study Accounting and Finance, have experience leading hospitality teams, and enjoy learning new things.
 links:
   - label: c@tsoris.com
     href: mailto:c@tsoris.com

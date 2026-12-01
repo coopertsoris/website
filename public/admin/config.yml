@@ -23,6 +23,9 @@ collections:
           - name: company
             label: Company
             widget: string
+          - name: description
+            label: Search and sharing description
+            widget: text
           - name: links
             label: Links
             widget: list
@@ -56,6 +59,9 @@ collections:
           - name: company
             label: Company
             widget: string
+          - name: description
+            label: Search and sharing description
+            widget: text
           - name: links
             label: Links
             widget: list
@@ -83,7 +89,6 @@ collections:
       - name: description
         label: Description
         widget: text
-        required: false
       - name: author
         label: Author
         widget: string
@@ -115,6 +120,9 @@ collections:
         label: Site configuration
         file: src/content/siteconfig/siteconfig.md
         fields:
+          - name: blogDescription
+            label: Blog page description
+            widget: text
           - name: footerEnabled
             label: Enable footer
             widget: boolean

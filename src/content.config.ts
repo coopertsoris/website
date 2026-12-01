@@ -7,6 +7,7 @@ const homepage = defineCollection({
         name: z.string(),
         title: z.string(),
         company: z.string(),
+        description: z.string().trim().min(1),
         links: z.array(
             z.object({
                 label: z.string(),
@@ -23,6 +24,7 @@ const about = defineCollection({
         name: z.string(),
         title: z.string(),
         company: z.string(),
+        description: z.string().trim().min(1),
         links: z.array(
             z.object({
                 label: z.string(),
@@ -37,7 +39,7 @@ const blog = defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
     schema: z.object({
         title: z.string(),
-        description: z.string().optional(),
+        description: z.string().trim().min(1),
         author: z.string(),
         datePublished: z.coerce.date(),
         dateModified: z.preprocess(
@@ -51,6 +53,7 @@ const blog = defineCollection({
 const siteconfig = defineCollection({
     loader: glob({ pattern: 'siteconfig.md', base: './src/content/siteconfig' }),
     schema: z.object({
+        blogDescription: z.string().trim().min(1),
         footerEnabled: z.boolean().default(true),
         versionEnabled: z.boolean().default(true),
         businessCard3d: z.object({
