@@ -15,7 +15,7 @@ import '../styles/global.css';
 		if (!statusWidget || !statusLabel) return;
 
 		try {
-			const response = await fetch('/api/fetchSystemStatus', { cache: 'no-store' });
+			const response = await fetch('/api/fetchSystemStatus');
 			if (!response.ok) throw new Error(`Status summary request failed (${response.status})`);
 
 			const result: unknown = await response.json();
@@ -40,7 +40,6 @@ import '../styles/global.css';
 	}
 
 	void updateStatusWidget();
-	window.setInterval(updateStatusWidget, 60_000);
 </script>
 
 <style is:global>
