@@ -2,12 +2,17 @@
 import { frontmatter } from '../../content/siteconfig/siteconfig.md';
 import StatusWidget from './StatusWidget.astro';
 
+interface Props {
+	showStatus?: boolean;
+}
+
 type FooterLink = {
 	label: string;
 	href: string;
 	openInNewTab: boolean;
 };
 
+const { showStatus = false } = Astro.props;
 const version = import.meta.env.SITE_VERSION;
 const {
 	links = [],
@@ -26,7 +31,7 @@ if (versionEnabled && !version) {
 
 {footerEnabled && (
 	<footer class="site-version" aria-label={versionEnabled ? `Website version ${version}` : 'Website footer'}>
-		<StatusWidget/><span> | </span>
+		{showStatus && <><StatusWidget /><span> | </span></>}
 		{links.map((link, index) => (
 			<>
 				{index > 0 && ' | '}
