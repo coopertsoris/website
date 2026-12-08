@@ -15,4 +15,6 @@ links:
     openInNewTab: true
 ---
 
-I’m double majoring in Accounting & Finance at UW-Milwaukee. I have multiple years of leadership experience in the hospitality industry. In my free time, I enjoy the outdoors, reading, trying new things, and learning the electric guitar. I built this website with the Astro framework and SveltiaCMS for content management, and I’m hosting it on a Debian VPS with Docker. You can [view the source code on GitHub](https://github.com/coopertsoris/website).
+I'm a student at the University of Wisconsin-Milwaukee, where I am double majoring in Accounting & Finance. I also have multiple years of leadership experience in the hospitality industry. In my free time, I enjoy the outdoors, reading, and learning new things, and I am a [hobbyist developer](https://github.com/coopertsoris). 
+
+This website was built on the Astro framework, uses SveltiaCMS for content management, and is hosted on a self-managed Docker container within my Debian server. You can learn more about it [here](/blog/creating-my-personal-website).
