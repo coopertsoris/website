@@ -30,7 +30,10 @@ const latestPost = posts.sort(
 			<NavBar>
 				<div slot="left">
 					{latestPost && (
-						<a href={`/blog/${latestPost.id}`} class="font-body weight-light">
+						<a
+							href={`/blog/${latestPost.id}`}
+							class="font-body weight-light latest-post-link"
+						>
 							Latest post
 						</a>
 					)}

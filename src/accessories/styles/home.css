@@ -34,6 +34,33 @@
     flex: 1 1 auto;
 }
 
+.latest-post-link {
+    animation: latest-post-flash 2s ease-in-out infinite alternate;
+}
+
+.latest-post-link:hover,
+.latest-post-link:focus-visible {
+    animation: none;
+    color: var(--color-accent);
+}
+
+@keyframes latest-post-flash {
+    from {
+        color: var(--color-accent);
+    }
+
+    to {
+        color: #000;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .latest-post-link {
+        animation: none;
+        color: var(--color-accent);
+    }
+}
+
 @media (max-width: 700px) {
     .business-card {
         width: min(400px, calc(100vw - 2.5rem));
