@@ -151,7 +151,7 @@ body:has(.post-title) {
 
 .post-body p {
     margin: 0 0 1.25rem;
-    letter-spacing: -0.075em;
+    letter-spacing: -0.05em;
     line-height: 25px;
 }
 

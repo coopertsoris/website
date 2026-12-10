@@ -15,20 +15,31 @@ import Head from '../accessories/modules/Head.astro';
 
 // Get homepage content from frontmatter
 const { name, title, company, description, links } = frontmatter;
+const posts = await getCollection('blog', ({ data }) => data.publicOrPrivate === 'public');
+const latestPost = posts.sort(
+	(a, b) => b.data.datePublished.valueOf() - a.data.datePublished.valueOf(),
+)[0];
 
 ---
 
 <html lang="en">
 	<Head title="Home" description={description} />
-	<body>
+	<body class="home-page">
 		<a class="skip-link" href="#main-content">Skip to main content</a>
-		<NavBar>
-			<div slot="right" class="right-links">
-				<a href="/blog" class="font-body weight-light">Blog</a>
-				<a href="/about" class="font-body weight-light">About</a>
-			</div>
-		</NavBar>
 		<main id="main-content" class="flex-center">
+			<NavBar>
+				<div slot="left">
+					{latestPost && (
+						<a href={`/blog/${latestPost.id}`} class="font-body weight-light">
+							Latest post
+						</a>
+					)}
+				</div>
+				<div slot="right" class="right-links">
+					<a href="/blog" class="font-body weight-light">Blog</a>
+					<a href="/about" class="font-body weight-light">About</a>
+				</div>
+			</NavBar>
 			<BusinessCard
 				name={name}
 				title={title}
@@ -36,7 +47,7 @@ const { name, title, company, description, links } = frontmatter;
 				links={links}
 			/>
 		</main>
-		<Footer showStatus={true} />
+		<Footer />
 		<script>
 			// Analytics
 			import { setupAnalytics } from '../accessories/analyticsHandler.ts';
