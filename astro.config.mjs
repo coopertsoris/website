@@ -81,14 +81,5 @@ export default defineConfig({
     define: {
       'import.meta.env.SITE_VERSION': JSON.stringify(siteVersion),
     },
-    server: {
-      proxy: {
-        '/api/fetchSystemStatus': {
-          target: 'https://status.tsoris.com',
-          changeOrigin: true,
-          rewrite: () => '/api/status-summary',
-        },
-      },
-    },
   },
 });
